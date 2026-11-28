@@ -422,7 +422,27 @@ h3 { font-size: 1rem; }
 .code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.78rem; background: var(--surface-2); border-radius: 10px; padding: 10px 12px; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
 ul.rules { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--ink-2); }
 
+/* ---- spese aperte / chiuse con le persone (v43) ---- */
+.item.o-me { border-left: 4px solid var(--accent); padding-left: 10px; }
+.item.o-oth { border-left: 4px solid var(--warn); padding-left: 10px; }
+.item.o-done { opacity: 0.72; }
+.lgc { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.pill.mine { background: var(--accent-soft); color: var(--accent); white-space: normal; }
+.pill.theirs { background: var(--warn-soft); color: var(--warn); white-space: normal; }
+.pill.done { background: var(--surface-2); color: var(--ink-3); white-space: normal; }
+.lgrow { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--line); }
+.lgrow:first-child { border-top: 0; }
+.lgrow .item { flex: 1; min-width: 0; border-top: 0; }
+.lgck { flex: none; width: 28px; display: flex; justify-content: center; }
+.lgck input { width: 22px; height: 22px; accent-color: var(--accent); }
+.lgnet { margin: 0 0 8px; }
+.lgf { margin-top: 10px; }
+#lgSeg { margin-bottom: 2px; }
+.lgtools { margin: 8px 0 2px; align-items: center; flex-wrap: wrap; }
+.lgbar { position: sticky; bottom: -1px; background: var(--surface); border-top: 2px solid var(--accent); padding: 10px 0 4px; margin-top: 8px; display: flex; flex-direction: column; gap: 8px; z-index: 2; }
+.lgbar[hidden] { display: none; }
 /* ---- menu Altro a gruppi (v41) ---- */
+.ibacc.need select { border-color: #c99a00; box-shadow: 0 0 0 2px rgba(245,197,24,0.35); }
 .mgroup { display: flex; flex-direction: column; gap: 8px; }
 .mgrp { font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); margin: 10px 4px 0; }
 .mgroup[hidden] { display: none; }
@@ -939,6 +959,9 @@ if ("serviceWorker" in navigator) window.addEventListener("load", function () { 
     <details class="card accd"><summary><span class="st"><b>Approvare le spese degli altri</b></span><span class="chv" aria-hidden="true"></span></summary><div class="accbody"><p>Le spese divise inserite da una persona con account arrivano in <b>Da sistemare</b>, con la sua categoria e sottocategoria.</p><ul><li><b>Da approvare</b>: hai la stessa categoria. Premi <b>Accetta</b> e la spesa entra nei tuoi movimenti con il debito.</li><li><b>Da rivedere</b> (triangolino giallo): la categoria o la sottocategoria non ce l'hai. Scegli dove metterla e poi accetta.</li><li><b>Rifiuta</b>: la spesa esce dalla tua lista e l'altra persona vede che non l'hai accettata. <b>Ignora</b> la mette da parte: la riprendi dal fondo della pagina.</li></ul></div></details>
     <details class="card accd"><summary><span class="st"><b>Allocazione ai fondi e previsione</b></span><span class="chv" aria-hidden="true"></span></summary><div class="accbody"><p>Il budget di un mese è una <b>previsione</b>: non muove i fondi. Quando arriva lo stipendio vai in <b>Budget › Mese</b> e premi <b>Alloca ai fondi</b>: l'app usa lo stipendio ricevuto e adatta le categorie in proporzione. Poi puoi correggere le cifre a mano.</p><p>Sotto trovi <b>Da allocare (conti − fondi)</b>: dopo l'allocazione dovrebbe essere zero.</p><p>Con <b>Previsione per tutto l'anno</b> scrivi uno stipendio ipotetico e crei i budget dei mesi che mancano. Restano previsioni che puoi cambiare mese per mese.</p></div></details>
     <details class="card accd"><summary><span class="st"><b>Allegati e detraibili</b></span><span class="chv" aria-hidden="true"></span></summary><div class="accbody"><p>In ogni movimento puoi aggiungere <b>allegati</b> (foto di scontrini o PDF). Sono salvati solo su questo telefono. Se la spesa è detraibile accendi <b>Detraibile</b>: finisce da sola nell'elenco delle spese detraibili, mentre gli allegati restano comunque dove li hai messi.</p></div></details>
+    <details class="card accd"><summary><span class="st"><b>Spese aperte e saldi parziali</b></span><span class="chv" aria-hidden="true"></span></summary><div class="accbody"><p>Ogni spesa divisa è <b>aperta</b> finché non è stata saldata. Nei Movimenti la riga colorata a sinistra ti dice subito come stai messo: <b>verde</b> = la persona ti deve, <b>arancione</b> = devi tu, <b>grigio</b> = saldata. Quando registri un saldo, l'app chiude le spese <b>dalla più vecchia</b>; se il saldo è parziale restano aperte le più recenti. Per decidere tu, apri la persona (Persone e saldi), tocca le caselle accanto alle spese (o filtra per categoria o tag e usa «Seleziona tutte»), guarda l'importo e premi <b>Salda solo queste</b>. La scelta fatta a mano resta sul tuo telefono: sull'altro telefono lo stesso saldo chiude le spese in ordine di data.</p></div></details>
+    <details class="card accd"><summary><span class="st"><b>Spese inserite da altri</b></span><span class="chv" aria-hidden="true"></span></summary><div class="accbody"><p>Di solito la spesa che paghi tu la inserisci tu. Se però la inserisce un'altra persona con il suo account, la trovi in <b>Da sistemare</b>. Se l'hai pagata tu, prima di accettare scegli da quale <b>conto</b> sono usciti i soldi. Puoi sempre cambiare categoria e sottocategoria, oppure rifiutare o ignorare.</p></div></details>
+    <details class="card accd"><summary><span class="st"><b>Filtro per sottocategoria</b></span><span class="chv" aria-hidden="true"></span></summary><div class="accbody"><p>Nei <b>Movimenti</b> e nei grafici <b>Sottocategorie</b> puoi scegliere solo la sottocategoria, senza la categoria. Se più categorie hanno una sottocategoria con lo stesso nome (per esempio «One Piece»), le vedi tutte insieme e nei grafici c'è anche il totale. Se scegli anche la categoria, il filtro si restringe a quella.</p></div></details>
     <details class="card accd"><summary><span class="st"><b>Il menu Altro e la ricerca</b></span><span class="chv" aria-hidden="true"></span></summary><div class="accbody"><p>Il menu <b>Altro</b> ha le voci in gruppi: <b>Il tuo denaro</b>, <b>Persone</b>, <b>Controlli</b> e <b>App</b>. In alto la barra di ricerca ti porta subito alla voce o alla sezione che cerchi (anche dentro i Settaggi). Il <b>Cestino</b> è nel gruppo App. I <b>Settaggi</b> hanno 4 schede: Categorie e conti, Persone e condivisione, Aspetto, Dati e backup.</p></div></details>
     <details class="card accd"><summary><span class="st"><b>Spazi condivisi</b></span><span class="chv" aria-hidden="true"></span></summary><div class="accbody"><p>Uno <b>spazio</b> è un quaderno di conti separato dal tuo, che puoi condividere con altri account (per esempio i conti di casa). Tutti i membri vedono e modificano tutto. Si gestisce in <b>Settaggi › Persone e condivisione › Spazi</b>. Le spese tra persone con account non usano gli spazi: usano la «S».</p></div></details>
     <details class="card accd"><summary><span class="st"><b>Modifica in blocco</b></span><span class="chv" aria-hidden="true"></span></summary><div class="accbody"><p>Nei <b>Movimenti</b> premi <b>Seleziona</b>, scegli le righe (o «Tutti») e cambia in una volta categoria, sottocategoria, conto, conto di destinazione (per gli spostamenti), tag, oppure elimina.</p></div></details>
@@ -1513,7 +1536,7 @@ var M = (function () {
   "use strict";
 
   /* ============ Costanti ============ */
-  var APP_VERSION = "41 (20 nov 2026, 20:30)";
+  var APP_VERSION = "43 (28 nov 2026, 12:00)";
   var KEY3 = "mie-finanze-v3", KEY2 = "mie-finanze-v2", KEY1 = "mie-finanze-v1";
   var SAFE = "Spese di sicurezza";
   var CAT_DEFAULTS = ["Spese generiche", "Trasporti", "Investimenti", "Uscite", "Viaggi", "Casa", SAFE];
@@ -1882,7 +1905,7 @@ var M = (function () {
     return normalize(seed());
   }
   var onSave = null;
-  function save() { try { localStorage.setItem(skey(), JSON.stringify(state)); storageOK = true; } catch (e) { storageOK = false; } if (onSave && sp.cur === "p") { onSave(); glSchedule(); } else if (sp.cur !== "p") shSchedule(sp.cur); }
+  function save() { LG = null; try { localStorage.setItem(skey(), JSON.stringify(state)); storageOK = true; } catch (e) { storageOK = false; } if (onSave && sp.cur === "p") { onSave(); glSchedule(); } else if (sp.cur !== "p") shSchedule(sp.cur); }
 
   var state = load();
   var view = new Date(); view = new Date(view.getFullYear(), view.getMonth(), 1);
@@ -1911,6 +1934,17 @@ var M = (function () {
   function subName(id) { var s = byId(state.subcategories, id); return s ? s.name : ""; }
   function accName(id) { var a = byId(state.accounts, id); return a ? a.name : "Conto eliminato"; }
   function tagName(id) { var t = byId(state.tags, id); return t ? t.name : ""; }
+  function subKey(id) { return subName(id).trim().toLowerCase(); }
+  function subOptions(catId) {
+    var seen = {}, out = [];
+    state.subcategories.forEach(function (x) {
+      if (catId && x.catId !== catId) return;
+      var k = x.name.trim().toLowerCase(); if (!k) return;
+      var o = seen[k]; if (!o) { o = seen[k] = { v: k, name: x.name, n: 0 }; out.push(o); } o.n++;
+    });
+    out.sort(function (a, b) { return a.name.localeCompare(b.name, "it"); });
+    return out.map(function (o) { return { v: o.v, l: o.name + (o.n > 1 && !catId ? " (" + o.n + " categorie)" : "") }; });
+  }
   function subsOf(catId) { return state.subcategories.filter(function (s) { return s.catId === catId; }); }
   function activeAccounts() { return state.accounts.filter(function (a) { return a.active; }); }
   function optionsHTML(items, selected, blank) {
@@ -2125,7 +2159,7 @@ var M = (function () {
     if (F.att === "with" && !(m.rc > 0)) return false;
     if (F.att === "without" && m.rc > 0) return false;
     if (F.cat && m.catId !== F.cat) return false;
-    if (F.sub && m.subId !== F.sub) return false;
+    if (F.sub && !(m.subId && subKey(m.subId) === F.sub)) return false;
     if (F.tags.length) {
       var ts = m.tagIds || [];
       if (F.tagMode === "all") { if (!F.tags.every(function (t) { return ts.indexOf(t) > -1; })) return false; }
@@ -2136,7 +2170,7 @@ var M = (function () {
   function sanitizeFilters() {
     if (F.acc && !byId(state.accounts, F.acc)) F.acc = "";
     if (F.cat && !byId(state.categories, F.cat)) F.cat = "";
-    if (F.sub && !byId(state.subcategories, F.sub)) F.sub = "";
+    if (F.sub && !subOptions("").some(function (o) { return o.v === F.sub; })) F.sub = "";
     F.tags = F.tags.filter(function (t) { return byId(state.tags, t); });
   }
   function renderFilters() {
@@ -2146,8 +2180,7 @@ var M = (function () {
     $("fAtt").value = F.att || "";
     $("fAcc").innerHTML = optionsHTML(state.accounts.map(function (a) { return { v: a.id, l: a.name + (a.active ? "" : " (disattivato)") }; }), F.acc, "Tutti i conti");
     $("fCat").innerHTML = optionsHTML(state.categories.map(function (c) { return { v: c.id, l: c.name + (c.active ? "" : " (disattivata)") }; }), F.cat, "Tutte");
-    var subs = F.cat ? subsOf(F.cat).map(function (s) { return { v: s.id, l: s.name }; }) : state.subcategories.map(function (s) { return { v: s.id, l: catName(s.catId) + " › " + s.name }; });
-    $("fSub").innerHTML = optionsHTML(subs, F.sub, "Tutte");
+    $("fSub").innerHTML = optionsHTML(subOptions(F.cat), F.sub, "Tutte");
     $("fTags").innerHTML = state.tags.length ? state.tags.map(function (t) { return '<button type="button" class="chip" data-ftag="' + esc(t.id) + '" aria-pressed="' + (F.tags.indexOf(t.id) > -1) + '">#' + esc(t.name) + "</button>"; }).join("") : '<span class="small muted">Nessun tag. Creali in Altro › Settaggi.</span>';
     Array.prototype.forEach.call(document.querySelectorAll("#fTagMode button"), function (b) { b.setAttribute("aria-pressed", b.dataset.mode === F.tagMode ? "true" : "false"); });
     var n = (F.period !== "month" ? 1 : 0) + (F.type ? 1 : 0) + (F.acc ? 1 : 0) + (F.cat ? 1 : 0) + (F.sub ? 1 : 0) + (F.tags.length ? 1 : 0);
@@ -2196,11 +2229,12 @@ var M = (function () {
     if (M.isSpread(m)) { var spm = +m.spread.months || 1, spd = +m.spread.delay || 0, spk = M.addMonthKey(m.date.slice(0, 7), spd); pill += ' <span class="pill acc">' + (spm > 1 ? "Spalmata su " + spm + " mesi" : "Imputata a " + MONTHS_IT[+spk.slice(5) - 1] + " " + spk.slice(0, 4)) + "</span>"; }
     var tg = (m.tagIds || []).map(tagName).filter(Boolean).map(function (n) { return '<span class="tagc">#' + esc(n) + "</span>"; }).join("");
     var cb = (m.catId && (m.type === "expense" || m.type === "refund" || m.type === "covered")) ? catBadge(m.catId) : "";
-    return '<div class="item" role="button" tabindex="0" data-mov="' + esc(m.id) + '">' + cb + '<div class="main"><span class="t">' + esc(title) + " " + pill + '</span><span class="s">' + esc(sub) + "</span>" + (m.note ? '<span class="nt">' + esc(m.note) + "</span>" : "") + (tg ? '<span class="tg">' + tg + "</span>" : "") + "</div>" + amt + "</div>";
+    var lgc = lgChips(m);
+    return '<div class="item' + (lgc ? " " + lgc.cls : "") + '" role="button" tabindex="0" data-mov="' + esc(m.id) + '">' + cb + '<div class="main"><span class="t">' + esc(title) + " " + pill + '</span><span class="s">' + esc(sub) + "</span>" + (lgc ? lgc.html : "") + (m.note ? '<span class="nt">' + esc(m.note) + "</span>" : "") + (tg ? '<span class="tg">' + tg + "</span>" : "") + "</div>" + amt + "</div>";
   }
   var selMode = false, selSet = {};
   function renderMovements() {
-    renderFilters();
+    LG = null; renderFilters();
     var r = periodRange();
     var list = state.movements.filter(function (m) { return matchesFilter(m, r); });
     var ag = aggregate(list), delta = r2(ag.income - ag.net);
@@ -2224,11 +2258,9 @@ var M = (function () {
   $("fType").addEventListener("change", function () { F.type = this.value; movLimit = 50; renderMovements(); });
   $("fAtt").addEventListener("change", function () { F.att = this.value; movLimit = 50; renderMovements(); });
   $("fAcc").addEventListener("change", function () { F.acc = this.value; movLimit = 50; renderMovements(); });
-  $("fCat").addEventListener("change", function () { F.cat = this.value; F.sub = ""; movLimit = 50; renderMovements(); });
+  $("fCat").addEventListener("change", function () { F.cat = this.value; if (F.sub && !subOptions(F.cat).some(function (o) { return o.v === F.sub; })) F.sub = ""; movLimit = 50; renderMovements(); });
   $("fSub").addEventListener("change", function () {
     F.sub = this.value;
-    var s = byId(state.subcategories, F.sub);
-    if (s) F.cat = s.catId;
     movLimit = 50; renderMovements();
   });
   $("fTagMode").addEventListener("click", function (ev) { var b = ev.target.closest("button[data-mode]"); if (b) { F.tagMode = b.dataset.mode; renderMovements(); } });
@@ -3114,7 +3146,7 @@ var M = (function () {
           if (s.catId !== cat) {
             state.movements.forEach(function (m) { if (m.subId === s.id) m.catId = cat; });
             state.recurring.forEach(function (r) { if (r.tpl.subId === s.id) r.tpl.catId = cat; });
-            if (F.sub === s.id) F.cat = cat;
+            
           }
           s.name = v.name; s.active = v.active; s.catId = cat;
         } else state.subcategories.push({ id: uid(), catId: cat, name: v.name, active: v.active });
@@ -3721,6 +3753,79 @@ var M = (function () {
   function pmovs(pid) {
     return state.movements.filter(function (m) { return (m.type === "settle" && m.pid === pid) || (m.split && (m.split.payer === pid || (m.split.parts || []).some(function (x) { return x.pid === pid; }))); })
       .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+  }
+
+  /* ---- spese aperte e chiuse con ogni persona (v43) ---- */
+  var LG = null, lgUI = { tab: "open", cat: "", tag: "", sel: {}, lim: 30 };
+  function lgC(m, pid) {
+    if (m.type === "settle") return m.pid === pid ? (m.dir === "in" ? -m.amount : m.amount) : 0;
+    if (!m.split) return 0;
+    if (m.type === "expense") {
+      if (m.split.payer === "me") { var v = 0; (m.split.parts || []).forEach(function (x) { if (x.pid === pid) v += x.v; }); return r2(v); }
+      return m.split.payer === pid ? -m.amount : 0;
+    }
+    if (m.type === "refund" && m.split.payer && m.split.payer !== "me") return m.split.payer === pid ? m.amount : 0;
+    return 0;
+  }
+  function lgBuild(extra) {
+    var today = todayISO(), L = { st: state, by: {}, mv: {} }, pids = {}, movs = extra ? state.movements.concat([extra]) : state.movements;
+    movs.forEach(function (m) {
+      if (m.date > today) return;
+      if (m.type === "settle") { if (m.pid) pids[m.pid] = 1; }
+      else if (m.split && (m.type === "expense" || m.type === "refund")) { if (m.split.payer === "me") (m.split.parts || []).forEach(function (x) { pids[x.pid] = 1; }); else if (m.split.payer) pids[m.split.payer] = 1; }
+    });
+    Object.keys(pids).forEach(function (pid) {
+      var items = [], sets = [];
+      movs.forEach(function (m, ix) {
+        if (m.date > today) return;
+        if (m.type === "settle") { if (m.pid === pid) sets.push({ m: m, c: lgC(m, pid), ix: ix }); return; }
+        var c = lgC(m, pid); if (Math.abs(c) < 0.005) return;
+        items.push({ m: m, c: c, ix: ix, open: 0, state: "closed", by: "" });
+      });
+      var cmp = function (a, b) { return a.m.date < b.m.date ? -1 : a.m.date > b.m.date ? 1 : a.ix - b.ix; };
+      items.sort(cmp); sets.sort(cmp);
+      var idx = {}; items.forEach(function (it) { idx[it.m.id] = it; });
+      var covered = {}, N = 0;
+      sets.forEach(function (st) {
+        var cv = (st.m.cov || []).filter(function (id) { return idx[id] && !covered[id]; });
+        if (!cv.length) { N += st.c; return; }
+        var cK = 0; cv.forEach(function (id) { covered[id] = st.m.id; idx[id].by = st.m.id; cK += idx[id].c; });
+        N += cK + st.c;
+      });
+      var pool = items.filter(function (it) { return !covered[it.m.id]; });
+      pool.forEach(function (it) { N += it.c; });
+      var T = Math.abs(N), dir = N > 0 ? 1 : -1, run = 0, reached = T < 0.005, i;
+      for (i = pool.length - 1; i >= 0; i--) {
+        var it = pool[i];
+        if (reached) { it.open = 0; continue; }
+        run += it.c * dir;
+        if (run >= T - 0.005) { it.open = r2(Math.max(0, Math.abs(it.c) - (run - T))); reached = true; } else it.open = Math.abs(it.c);
+      }
+      items.forEach(function (it) { it.state = it.open < 0.005 ? "closed" : it.open >= Math.abs(it.c) - 0.005 ? "open" : "part"; if (it.state === "closed") it.open = 0; L.mv[it.m.id + "|" + pid] = it; });
+      L.by[pid] = { pid: pid, items: items, sets: sets, net: r2(N) };
+    });
+    return L;
+  }
+  function lgGet() { if (!LG || LG.st !== state) LG = lgBuild(); return LG; }
+  function lgOpenN(pid) { var d = lgGet().by[pid]; return d ? d.items.filter(function (i) { return i.state !== "closed"; }).length : 0; }
+  function lgChips(m) {
+    if (!m.split || m.abb || (m.type !== "expense" && m.type !== "refund")) return null;
+    var L = lgGet(), ids = [];
+    if (m.split.payer === "me") (m.split.parts || []).forEach(function (x) { if (ids.indexOf(x.pid) < 0) ids.push(x.pid); }); else if (m.split.payer) ids.push(m.split.payer);
+    var out = [], cls = "", anyOpen = false, anyOwe = false, k = 0;
+    ids.forEach(function (pid) {
+      var it = L.mv[m.id + "|" + pid]; if (!it) return;
+      var nm = personName(pid), lead = m.split.payer === "me" ? "Hai pagato tu · " : "Ha pagato " + nm + " · ";
+      if (it.state === "closed") { out.push('<span class="pill done">✓ ' + esc(lead) + (m.split.payer === "me" ? esc(nm) + " ha saldato" : "saldata") + "</span>"); return; }
+      anyOpen = true; if (it.c < 0) anyOwe = true;
+      var part = it.state === "part" ? " di " + nf.format(Math.abs(it.c)) : "";
+      if (it.c > 0) out.push('<span class="pill mine">' + esc(lead) + esc(nm) + " ti deve " + nf.format(it.open) + part + "</span>");
+      else out.push('<span class="pill theirs">' + esc(lead) + "devi " + nf.format(it.open) + part + (m.split.payer === "me" ? "" : "") + "</span>");
+    });
+    if (!out.length) return null;
+    cls = anyOpen ? (anyOwe ? "o-oth" : "o-me") : "o-done";
+    if (out.length > 2) out = out.slice(0, 2).concat(['<span class="pill">+' + (out.length - 2) + "</span>"]);
+    return { cls: cls, html: '<span class="lgc">' + out.join("") + "</span>" };
   }
   /* ---- funzioni attivabili a livelli (v21) ---- */
   var FEATS = [
@@ -4518,34 +4623,40 @@ var M = (function () {
       setTimeout(function () { delete t.dataset.arm; if (t.isConnected) t.textContent = old; }, 4000); }
   });
   /* ---- dettaglio per sottocategoria ---- */
-  var subN = "6", subCat = "", subView = "tab", subMonth = "";
+  var subN = "6", subCat = "", subSel = "", subView = "tab", subMonth = "";
   function subHTML() {
     var cur = todayISO().slice(0, 7), n = +subN, months = [], i;
     for (i = n - 1; i >= 0; i--) months.push(M.addMonthKey(cur, -i));
     var rows = {};
     state.movements.forEach(function (m) {
       var mk = m.date.slice(0, 7), sg = m.type === "expense" ? 1 : m.type === "refund" ? -1 : 0;
-      if (!sg || months.indexOf(mk) < 0 || (subCat && m.catId !== subCat)) return;
+      if (!sg || months.indexOf(mk) < 0 || (subCat && m.catId !== subCat) || (subSel && !(m.subId && subKey(m.subId) === subSel))) return;
       var k = (m.catId || "") + "|" + (m.subId || ""), r = rows[k] || (rows[k] = { cat: m.catId || "", sub: m.subId || "", v: {}, t: 0 });
       r.v[mk] = r2((r.v[mk] || 0) + sg * m.amount); r.t = r2(r.t + sg * m.amount);
     });
     var catOpts = [{ v: "", l: "Tutte le categorie" }].concat(state.categories.filter(function (c) { return c.active || state.movements.some(function (m) { return m.catId === c.id; }); }).map(function (c) { return { v: c.id, l: c.name }; }));
+    var subOpts = subOptions(subCat); if (subSel && !subOpts.some(function (o) { return o.v === subSel; })) subSel = "";
     if (!subMonth || months.indexOf(subMonth) < 0) subMonth = cur;
     var h = '<div class="card"><div class="two"><div class="field"><label for="subN">Periodo</label><select id="subN" data-st="subn">' + optionsHTML([{ v: "3", l: "Ultimi 3 mesi" }, { v: "6", l: "Ultimi 6 mesi" }, { v: "12", l: "Ultimi 12 mesi" }], subN) + '</select></div>' +
       '<div class="field"><label for="subV">Vista</label><select id="subV" data-st="subview">' + optionsHTML([{ v: "tab", l: "Tabella mese per mese" }, { v: "bar", l: "Grafico di un mese" }], subView) + "</select></div></div>" +
       '<div class="two"><div class="field"><label for="subC">Categoria</label><select id="subC" data-st="subcat">' + optionsHTML(catOpts, subCat) + "</select></div>" +
       (subView === "bar" ? '<div class="field"><label for="subM">Mese</label><select id="subM" data-st="submonth">' + optionsHTML(months.slice().reverse().map(function (mk) { return { v: mk, l: longMonth(new Date(+mk.slice(0, 4), +mk.slice(5) - 1, 1)) }; }), subMonth) + "</select></div>" : "<div></div>") + "</div>" +
-      '<p class="small muted">Spese al netto dei rimborsi, ognuna nel mese in cui è stata pagata. Le spese «pagate da altri» non sono incluse.</p></div>';
+      '<div class="field"><label for="subS">Sottocategoria (di qualsiasi categoria)</label><select id="subS" data-st="subsel">' + optionsHTML(subOpts, subSel, "Tutte le sottocategorie") + "</select></div>" +
+      '<p class="small muted">Spese al netto dei rimborsi, ognuna nel mese in cui è stata pagata. Le spese «pagate da altri» non sono incluse.' + (subSel ? " Con una sottocategoria scelta vedi insieme tutte le categorie che la usano." : "") + "</p></div>";
     var list = Object.keys(rows).map(function (k) { return rows[k]; });
+    var selLbl = ""; subOpts.forEach(function (o) { if (o.v === subSel) selLbl = o.l.replace(/ \(\d+ categorie\)$/, ""); });
+    function totCard(v, per) { return '<div class="card"><div class="kv"><span>Totale «' + esc(selLbl) + '» ' + esc(per) + '</span><b class="num">' + bmi(v) + '</b></div><p class="small muted">Somma di tutte le categorie che hanno questa sottocategoria, al netto dei rimborsi.</p></div>'; }
     if (!list.length) return h + '<div class="card"><p class="empty">Nessuna spesa in questo periodo.</p></div>';
     function lbl(r) { return r.sub ? subName(r.sub) : "Senza sottocategoria"; }
     if (subView === "bar") {
       var bars = list.map(function (r) { return { r: r, v: r.v[subMonth] || 0 }; }).filter(function (x) { return x.v > 0; }).sort(function (a, b) { return b.v - a.v; });
       var mx = Math.max.apply(null, [1].concat(bars.map(function (x) { return x.v; })));
+      if (subSel) h += totCard(r2(bars.reduce(function (a, x) { return a + x.v; }, 0)), "nel mese");
       return h + '<div class="card"><h2>' + esc(longMonth(new Date(+subMonth.slice(0, 4), +subMonth.slice(5) - 1, 1))) + "</h2>" + (bars.length ? bars.map(function (x) {
         return '<div class="hbar"><div class="hb-t"><span>' + esc(catName(x.r.cat)) + (x.r.sub ? " › " + esc(subName(x.r.sub)) : "") + '</span><b class="num">' + bmi(x.v) + '</b></div><div class="hb"><i style="width:' + Math.round(x.v / mx * 100) + '%"></i></div></div>';
       }).join("") : '<p class="empty">Nessuna spesa in questo mese.</p>') + "</div>";
     }
+    if (subSel) h += totCard(r2(list.reduce(function (a, r) { return a + r.t; }, 0)), "nel periodo");
     var cats = {}; list.forEach(function (r) { (cats[r.cat] || (cats[r.cat] = { id: r.cat, t: 0, v: {}, subs: [] })); var c = cats[r.cat]; c.t = r2(c.t + r.t); Object.keys(r.v).forEach(function (mk) { c.v[mk] = r2((c.v[mk] || 0) + r.v[mk]); }); c.subs.push(r); });
     var cl = Object.keys(cats).map(function (k) { return cats[k]; }).sort(function (a, b) { return b.t - a.t; });
     function cell(v) { return '<td class="num">' + (v ? bmi(v) : "–") + "</td>"; }
@@ -4631,7 +4742,7 @@ var M = (function () {
     var h = '<div class="card"><div class="kv"><span>Ti devono</span><b class="num pos">' + bm(r2(cr)) + '</b></div><div class="kv"><span>Devi</span><b class="num neg">' + bm(r2(db)) + "</b></div></div>";
     var pbody = (state.persons.length ? '<div class="list">' + state.persons.map(function (q) {
       var o = tt[q.id] || ZERO_T, v = o.net, br = pbreak(o);
-      return '<div class="item" role="button" tabindex="0" data-pers="' + esc(q.id) + '"><div class="main"><span class="t">' + esc(q.name) + pBadge(q) + (q.def ? ' <span class="pill acc">predefinita</span>' : "") + '</span><span class="s">' + esc(balText(v, q.name)) + (br && !hideOn() ? " — " + esc(br) : "") + '</span></div><span class="a num' + (v > 0.004 ? " in" : "") + '">' + (Math.abs(v) < 0.005 ? "" : (hideOn() ? MASK : sgn(v))) + "</span></div>";
+      return '<div class="item" role="button" tabindex="0" data-pers="' + esc(q.id) + '"><div class="main"><span class="t">' + esc(q.name) + pBadge(q) + (q.def ? ' <span class="pill acc">predefinita</span>' : "") + '</span><span class="s">' + esc(balText(v, q.name)) + (br && !hideOn() ? " — " + esc(br) : "") + (lgOpenN(q.id) ? " · " + plural(lgOpenN(q.id), "spesa aperta", "spese aperte") : "") + '</span></div><span class="a num' + (v > 0.004 ? " in" : "") + '">' + (Math.abs(v) < 0.005 ? "" : (hideOn() ? MASK : sgn(v))) + "</span></div>";
     }).join("") + "</div>" : '<p class="empty">Nessuna persona. Aggiungine una per dividere le spese.</p>') +
       '<div class="inl"><input id="pNewName" maxlength="30" placeholder="Nuova persona" autocomplete="off"><button class="btn small" type="button" id="pNewOk">Aggiungi</button></div><input id="pMail" type="email" inputmode="email" autocapitalize="none" placeholder="Email del suo account (se ce l\'ha)" autocomplete="off" style="margin-top:6px">';
     var openG = state.groups.filter(function (g) { return !g.closed; }), closedG = state.groups.filter(function (g) { return g.closed; });
@@ -4650,6 +4761,75 @@ var M = (function () {
     box.hidden = !ids.length; if (!ids.length) { box.innerHTML = ""; return; }
     ids.sort(function (a, b) { return Math.abs(tt[b].net) - Math.abs(tt[a].net); });
     box.innerHTML = "<h2>Saldi con le persone</h2>" + ids.slice(0, 4).map(function (k) { return '<div class="kv"><span>' + esc(balText(tt[k].net, personName(k))) + '</span><b class="num">' + (hideOn() ? MASK : sgn(tt[k].net)) + "</b></div>"; }).join("") + '<button class="btn ghost small" type="button" data-go="ppl">Persone e saldi</button>';
+  }
+
+  function lgDraw(pid) {
+    var box = $("pLedger"); if (!box) return;
+    LG = lgBuild(); var d = LG.by[pid] || { items: [], sets: [], net: 0 };
+    var isOpen = function (i) { return i.state !== "closed"; };
+    var openN = d.items.filter(isOpen).length, closedN = d.items.length - openN;
+    var cats = {}, tags = {}; d.items.forEach(function (i) { if (i.m.catId) cats[i.m.catId] = 1; (i.m.tagIds || []).forEach(function (t) { tags[t] = 1; }); });
+    var cOpts = Object.keys(cats).filter(function (k) { return byId(state.categories, k); }).map(function (k) { return { v: k, l: catName(k) }; });
+    var tOpts = Object.keys(tags).filter(function (k) { return byId(state.tags, k); }).map(function (k) { return { v: k, l: "#" + tagName(k) }; });
+    if (lgUI.cat && !cats[lgUI.cat]) lgUI.cat = ""; if (lgUI.tag && !tags[lgUI.tag]) lgUI.tag = "";
+    var fil = !!(lgUI.cat || lgUI.tag);
+    var items = d.items.filter(function (i) {
+      if (lgUI.tab === "open" && !isOpen(i)) return false; if (lgUI.tab === "closed" && isOpen(i)) return false;
+      if (lgUI.cat && i.m.catId !== lgUI.cat) return false; if (lgUI.tag && (i.m.tagIds || []).indexOf(lgUI.tag) < 0) return false; return true;
+    }).map(function (i) { return { m: i.m, ix: i.ix, it: i }; });
+    if (lgUI.tab === "all" && !fil) d.sets.forEach(function (st) { items.push({ m: st.m, ix: st.ix, it: null }); });
+    items.sort(function (a, b) { return a.m.date < b.m.date ? 1 : a.m.date > b.m.date ? -1 : b.ix - a.ix; });
+    var shown = items.slice(0, lgUI.lim);
+    var seg = [["open", "Da saldare (" + openN + ")"], ["closed", "Chiuse (" + closedN + ")"], ["all", "Tutte"]].map(function (t) { return '<button type="button" data-lgtab="' + t[0] + '" aria-pressed="' + (lgUI.tab === t[0]) + '">' + t[1] + "</button>"; }).join("");
+    var h = '<div class="lgnet small">' + (Math.abs(d.net) < 0.005 ? "Con questa persona è tutto in pari." : (d.net > 0 ? esc(personName(pid)) + " ti deve in tutto <b>" + nf.format(d.net) + "</b>" : "Devi in tutto <b>" + nf.format(-d.net) + "</b> a " + esc(personName(pid))) + " (sulle spese divise).") + "</div>" +
+      '<div class="seg" id="lgSeg" role="group" aria-label="Quali spese vedere">' + seg + "</div>";
+    if (cOpts.length > 1 || tOpts.length) {
+      h += '<div class="two lgf">' + (cOpts.length > 1 ? '<div class="field"><label for="lgCat">Categoria</label><select id="lgCat" data-lgf="cat">' + optionsHTML(cOpts, lgUI.cat, "Tutte") + "</select></div>" : "<div></div>") +
+        (tOpts.length ? '<div class="field"><label for="lgTag">Tag</label><select id="lgTag" data-lgf="tag">' + optionsHTML(tOpts, lgUI.tag, "Tutti") + "</select></div>" : "<div></div>") + "</div>";
+    }
+    var selectable = shown.filter(function (x) { return x.it && isOpen(x.it); });
+    if (selectable.length) h += '<div class="inl lgtools"><button class="btn ghost small" type="button" data-lgall="1">Seleziona tutte (' + items.filter(function (x) { return x.it && isOpen(x.it); }).length + ")</button>" + '<span class="small muted">oppure tocca le caselle a sinistra</span></div>';
+    h += shown.length ? '<div class="list">' + shown.map(function (x) {
+      var ck = x.it ? (isOpen(x.it) ? '<label class="lgck"><input type="checkbox" data-lgsel="' + esc(x.m.id) + '"' + (lgUI.sel[x.m.id] ? " checked" : "") + ' aria-label="Seleziona"></label>' : '<span class="lgck"></span>') : '<span class="lgck"></span>';
+      return '<div class="lgrow">' + ck + movItem(x.m) + "</div>";
+    }).join("") + "</div>" : '<p class="empty">' + (lgUI.tab === "open" ? "Nessuna spesa da saldare: è tutto chiuso." : "Niente da mostrare.") + "</p>";
+    if (items.length > shown.length) h += '<button class="btn ghost small" type="button" data-lgmore="1">Mostra altre ' + (items.length - shown.length) + "</button>";
+    h += '<div class="lgbar" id="lgBar" hidden></div>';
+    box.innerHTML = h; lgBarDraw(pid);
+  }
+  function lgSelInfo(pid) {
+    var d = lgGet().by[pid] || { items: [] }, ids = [], net = 0;
+    d.items.forEach(function (i) { if (lgUI.sel[i.m.id] && i.state !== "closed") { ids.push(i.m.id); net += (i.c > 0 ? 1 : -1) * i.open; } });
+    return { ids: ids, net: r2(net) };
+  }
+  function lgBarDraw(pid) {
+    var bar = $("lgBar"); if (!bar) return;
+    var si = lgSelInfo(pid); bar.hidden = !si.ids.length; if (!si.ids.length) return;
+    var nm = esc(personName(pid));
+    bar.innerHTML = '<div><b>' + plural(si.ids.length, "spesa scelta", "spese scelte") + "</b>: " + (Math.abs(si.net) < 0.005 ? "tra loro si annullano (0,00)" : si.net > 0 ? nm + " ti deve <b>" + nf.format(si.net) + "</b>" : "devi <b>" + nf.format(-si.net) + "</b> a " + nm) + '</div><div class="inl"><button class="btn small" type="button" data-lgpay="1">Salda solo queste</button><button class="btn ghost small" type="button" data-lgclr="1">Azzera</button></div>';
+  }
+  function lgWire(pid) {
+    var box = $("pLedger"); if (!box) return;
+    box.addEventListener("click", function (ev) {
+      var t = ev.target.closest && ev.target.closest("[data-lgtab],[data-lgall],[data-lgclr],[data-lgmore],[data-lgpay]"); if (!t) return;
+      if (t.dataset.lgtab) { lgUI.tab = t.dataset.lgtab; lgUI.lim = 30; lgDraw(pid); return; }
+      if (t.dataset.lgmore) { lgUI.lim += 30; lgDraw(pid); return; }
+      if (t.dataset.lgclr) { lgUI.sel = {}; lgDraw(pid); return; }
+      if (t.dataset.lgall) {
+        var d = (lgGet().by[pid] || { items: [] }).items;
+        d.forEach(function (i) { if (i.state !== "closed" && (!lgUI.cat || i.m.catId === lgUI.cat) && (!lgUI.tag || (i.m.tagIds || []).indexOf(lgUI.tag) > -1)) lgUI.sel[i.m.id] = true; });
+        lgDraw(pid); return;
+      }
+      if (t.dataset.lgpay) {
+        var si = lgSelInfo(pid); if (!si.ids.length) return;
+        openSettle(pid, null, null, { pid: pid, ids: si.ids, amt: Math.abs(si.net), dir: si.net >= 0 ? "in" : "out" });
+      }
+    });
+    box.addEventListener("change", function (ev) {
+      var t = ev.target;
+      if (t.dataset && t.dataset.lgsel) { if (t.checked) lgUI.sel[t.dataset.lgsel] = true; else delete lgUI.sel[t.dataset.lgsel]; lgBarDraw(pid); return; }
+      if (t.dataset && t.dataset.lgf) { lgUI[t.dataset.lgf] = t.value; lgUI.lim = 30; lgDraw(pid); }
+    });
   }
   function personLoans(pid, openOnly) {
     return state.loans.filter(function (l) { return l.pid === pid && (!openOnly || M.loanInfo(l, todayISO()).status !== "closed"); });
@@ -4680,14 +4860,15 @@ var M = (function () {
       (Math.abs(o.split) >= 0.005 ? '<button class="btn ghost" type="button" id="pAbb">Azzera le spese divise accollandomi ' + nf.format(Math.abs(o.split)) + "</button>" : "") +
       '<button class="btn ghost" type="button" id="pMsg">Messaggio da inviare</button>' +
       '<textarea id="pTxt" rows="6" readonly hidden></textarea>' +
+      '<h3>Spese e saldi</h3><div id="pLedger"></div>' +
       '<div class="ft-loans"><h3>Prestiti</h3>' + (lns.length ? '<div class="list">' + lns.map(loanItemSimple).join("") + "</div>" : '<p class="small muted">Nessun prestito con questa persona.</p>') +
       '<button class="btn ghost small" type="button" id="pLoan">Nuovo prestito con ' + esc(q.name) + "</button></div>" +
-      "<h3>Movimenti</h3>" + (list.length ? '<div class="list">' + list.slice(0, 20).map(movItem).join("") + "</div>" : '<p class="empty">Nessun movimento con questa persona.</p>') +
       glPersonHTML(q) + '<form id="pForm" novalidate><div class="field"><label for="pName">Nome</label><input id="pName" maxlength="30" value="' + esc(q.name) + '"></div>' +
       '<label class="switch"><input type="checkbox" id="pDef"' + (q.def ? " checked" : "") + "><span>Persona predefinita (la propongo per prima)</span></label>" +
       '<p class="err" id="pErr" role="alert"></p><button class="btn ghost" type="submit">Salva</button><button class="btn danger" type="button" id="pDel">Elimina persona</button></form>';
     openSheet(q.name, html, function () {
       glPersonWire(q);
+      lgUI = { tab: "open", cat: "", tag: "", sel: {}, lim: 30 }; lgDraw(pid); lgWire(pid);
       $("pSettle").addEventListener("click", function () { openSettle(pid, null, null); });
       if ($("pAbb")) $("pAbb").addEventListener("click", function () { openAbb({ kind: "split", pid: pid }, o.split); });
       $("pLoan").addEventListener("click", function () { newLoan("credit", pid); });
@@ -4766,12 +4947,13 @@ var M = (function () {
     if (Math.abs(res) >= 0.005 && Math.abs(res) <= tol) setTimeout(function () { openAbb(scope, res); }, 60);
   }
 
-  function openSettle(pid, gid, movId) {
+  function openSettle(pid, gid, movId, pre) {
     var ed = movId ? byId(state.movements, movId) : null;
     if (!state.persons.length) { toast("Aggiungi prima una persona"); return; }
     var accs = activeAccounts();
     if (!accs.length) { toast("Crea prima un conto"); return; }
     var c = ed ? { pid: ed.pid, dir: ed.dir, amt: numStr(ed.amount), date: ed.date, acc: ed.accountId, gid: ed.groupId || "", desc: ed.desc || "", tg: "s" } : { pid: pid || state.persons[0].id, dir: "in", amt: "", date: todayISO(), acc: state.prefs.acc, gid: gid || "", desc: "", tg: "s" };
+    if (pre) { c.dir = pre.dir; c.amt = numStr(pre.amt); c.pid = pre.pid; c.tg = "s"; }
     function loansOf(p0) { return personLoans(p0, true); }
     function tgtOpts(p0, sel) {
       var o = [{ v: "s", l: "Spese divise" }];
@@ -4784,15 +4966,16 @@ var M = (function () {
       if (tg && tg.indexOf("l:") === 0) { var l = byId(state.loans, tg.slice(2)); if (l) return { dir: l.kind === "credit" ? "in" : "out", amt: numStr(M.loanInfo(l, todayISO()).residual) }; }
       var v = splitBal(p0); return { dir: v < 0 ? "out" : "in", amt: Math.abs(v) >= 0.005 ? numStr(Math.abs(v)) : "" };
     }
-    if (!ed) { c.tg = defTg(c.pid); var sg = suggest(c.pid, c.tg); c.dir = sg.dir; c.amt = sg.amt; }
-    var html = '<form id="sForm" novalidate><div class="field"><label for="sPid">Persona</label><select id="sPid">' + optionsHTML(state.persons.map(function (q) { return { v: q.id, l: q.name }; }), c.pid) + "</select></div>" +
-      '<div class="field" id="sTgtF"' + (ed || !loansOf(c.pid).length ? " hidden" : "") + '><label for="sTgt">A cosa si riferisce</label><select id="sTgt">' + tgtOpts(c.pid, c.tg) + "</select></div>" +
+    if (!ed && !pre) { c.tg = defTg(c.pid); var sg = suggest(c.pid, c.tg); c.dir = sg.dir; c.amt = sg.amt; }
+    var html = '<form id="sForm" novalidate><div class="field"><label for="sPid">Persona</label><select id="sPid"' + (pre ? " disabled" : "") + '>' + optionsHTML(state.persons.map(function (q) { return { v: q.id, l: q.name }; }), c.pid) + "</select></div>" +
+      '<div class="field" id="sTgtF"' + (ed || pre || !loansOf(c.pid).length ? " hidden" : "") + '><label for="sTgt">A cosa si riferisce</label><select id="sTgt">' + tgtOpts(c.pid, c.tg) + "</select></div>" +
       '<div class="field"><label for="sDir">Cosa è successo</label><select id="sDir"><option value="in"' + (c.dir === "in" ? " selected" : "") + '>Mi ha dato dei soldi</option><option value="out"' + (c.dir === "out" ? " selected" : "") + ">Gli ho dato dei soldi</option></select></div>" +
       '<div class="field"><label for="sAmt">Importo (€)</label><div class="inl"><input id="sAmt" class="num" inputmode="decimal" value="' + esc(c.amt) + '"><button class="btn ghost small" type="button" id="sRound">Arrotonda</button></div></div>' +
       '<div class="field"><label for="sDate">Data</label><input id="sDate" type="date" value="' + esc(c.date) + '"></div>' +
       '<div class="field"><label for="sAcc">Conto</label><select id="sAcc">' + optionsHTML(accItems(c.acc), c.acc) + "</select></div>" +
       '<div class="field" id="sGrpF"><label for="sGrp">Gruppo (facoltativo)</label><select id="sGrp">' + optionsHTML(state.groups.map(function (g) { return { v: g.id, l: g.name }; }), c.gid, "Nessun gruppo") + "</select></div>" +
       '<div class="field"><label for="sDesc">Nota (facoltativa)</label><input id="sDesc" maxlength="80" value="' + esc(c.desc) + '"></div>' +
+      (pre ? '<p class="hint" id="sPre">Questo saldo chiude le <b>' + pre.ids.length + " spese</b> che hai scelto. L'importo è già calcolato: se lo cambi, la differenza resta tra voi.</p>" : '<p class="hint" id="sHint"></p>') +
       '<p class="hint">Un saldo non è una spesa né un\'entrata: sposta solo i soldi sul conto e riduce quello che vi dovete.</p><p class="err" id="sErr" role="alert"></p>' +
       '<button class="btn" type="submit">Salva</button>' + (ed ? '<button class="btn danger" type="button" id="sDel">Elimina</button>' : "") + "</form>";
     openSheet(ed ? "Modifica saldo" : "Registra un saldo", html, function () {
@@ -4812,7 +4995,18 @@ var M = (function () {
       $("sGrp").addEventListener("change", function () { if (ed) return; c.gid = $("sGrp").value; applyTg(); });
       $("sTgt").addEventListener("change", applyTg);
       $("sRound").addEventListener("click", function () { var a0 = parseAmount($("sAmt").value); if (a0 > 0) $("sAmt").value = numStr(Math.max(1, Math.round(a0))); });
-      if (!ed) applyTg();
+      function updHint() {
+        var h = $("sHint"); if (!h || ed) return;
+        var a = parseAmount($("sAmt").value), p0 = $("sPid").value;
+        if (!(a > 0) || $("sTgt").value !== "s") { h.textContent = ""; return; }
+        var op = function (i) { return i.state !== "closed"; };
+        var b = lgBuild(), x = lgBuild({ id: "~sim", type: "settle", pid: p0, dir: $("sDir").value, amount: r2(a), date: todayISO() });
+        var n0 = (b.by[p0] ? b.by[p0].items : []).filter(op).length, n1 = (x.by[p0] ? x.by[p0].items : []).filter(op).length, cl = n0 - n1;
+        h.textContent = !n0 ? "" : cl > 0 ? "Con questo saldo si chiudono " + plural(cl, "spesa", "spese") + " (le più vecchie)" + (n1 ? " e ne restano aperte " + n1 + "." : ": è tutto saldato.") : "Nessuna spesa si chiude per intero: restano tutte aperte.";
+      }
+      ["sAmt", "sDir", "sPid", "sTgt"].forEach(function (id) { $(id).addEventListener("input", updHint); $(id).addEventListener("change", updHint); });
+      if (!ed && !pre) applyTg();
+      updHint();
       $("sForm").addEventListener("submit", function (ev) {
         ev.preventDefault();
         var a = parseAmount($("sAmt").value), date = $("sDate").value;
@@ -4827,6 +5021,7 @@ var M = (function () {
         } else {
           var o = { id: ed ? ed.id : uid(), type: "settle", date: date, amount: r2(a), accountId: $("sAcc").value, dir: $("sDir").value, pid: pidv, desc: $("sDesc").value.trim(), tagIds: [] };
           var g = byId(state.groups, $("sGrp").value); if (g) { o.groupId = g.id; if (g.tagId && byId(state.tags, g.tagId)) o.tagIds.push(g.tagId); }
+          if (pre) o.cov = pre.ids.slice(); else if (ed && ed.cov) o.cov = ed.cov;
           if (ed) state.movements[state.movements.indexOf(ed)] = o; else state.movements.push(o);
           scope = ed ? null : { kind: "split", pid: pidv, gid: g ? g.id : "" };
         }
@@ -4960,6 +5155,7 @@ var M = (function () {
     return out;
   }
   var TRI = '<svg class="tri" viewBox="0 0 24 24" aria-label="Da revisionare" role="img"><path d="M12 2.5 1.5 21h21z" fill="#f5c518" stroke="#c99a00" stroke-width="1" stroke-linejoin="round"/><path d="M12 9.5v5.5" stroke="#000" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="18.3" r="1.4" fill="#000"/></svg>';
+  function ibNeedsAcc(m) { return !!(m && m.split && m.split.payer === "me"); }
   function inboxCard(e) {
     var m = e.m, q = byId(state.persons, e.q), who = q ? q.name : "?", tot = m.split ? m.split.total : m.amount;
     var subs = state.subcategories.filter(function (x) { return x.catId === m.catId && x.active; });
@@ -4967,12 +5163,13 @@ var M = (function () {
     return '<div class="ibx' + (e.warn ? " warn" : "") + '"><div class="kv"><span><b>' + esc(m.desc || "Spesa") + '</b><span class="small muted"> · ' + esc(shortDate(m.date)) + " · da " + esc(who) + '</span></span><b class="num">' + bm(m.amount) + "</b></div>" +
       '<p class="small muted">Totale ' + nf.format(tot) + (m.split && m.split.payer === "me" ? ", pagato da te" : ", pagato da " + esc(who)) + (e.cn && !e.warn ? " · " + esc(e.cn) + (e.sn ? " › " + esc(e.sn) : "") : "") + "</p>" +
       (warnTxt ? '<p class="small ibw">' + TRI + " " + esc(warnTxt) + "</p>" : "") +
+      (ibNeedsAcc(m) ? '<div class="field ibacc' + (m.accountId ? "" : " need") + '"><label>' + esc(who) + " ha inserito una spesa che hai pagato tu: da quale conto sono usciti i soldi?</label><select data-ibacc=\"" + esc(e.id) + '" aria-label="Conto da cui hai pagato">' + optionsHTML(state.accounts.filter(function (a) { return a.active || a.id === m.accountId; }).map(function (a) { return { v: a.id, l: a.name }; }), m.accountId, "Scegli il conto…") + "</select></div>" : "") +
       '<div class="inl"><select data-ibcat="' + esc(e.id) + '" aria-label="Categoria">' + optionsHTML(state.categories.filter(function (c) { return c.active || c.id === m.catId; }).map(function (c) { return { v: c.id, l: c.name }; }), m.catId) + '</select><select data-ibsub="' + esc(e.id) + '" aria-label="Sottocategoria">' + optionsHTML(subs.map(function (x) { return { v: x.id, l: x.name }; }), m.subId, "Nessuna sottocategoria") + "</select></div>" +
       '<div class="btns"><button class="btn small" type="button" data-ibok="' + esc(e.id) + '">Accetta</button><button class="btn ghost small" type="button" data-ibno="' + esc(e.id) + '">Rifiuta</button><button class="btn ghost small" type="button" data-ibig="' + esc(e.id) + '">Ignora</button></div></div>';
   }
   function inboxHTML(pend) {
     var h = "", rev = pend.filter(function (e) { return e.warn; }), okl = pend.filter(function (e) { return !e.warn; });
-    if (okl.length) h += '<div class="card"><h2>Da approvare (' + okl.length + ')</h2><p class="small muted">Spese divise inserite da altre persone con la stessa categoria che hai tu. <b>Accetta</b> e finiscono tra i tuoi movimenti (con il debito), <b>Rifiuta</b> e l\'altra persona vede che non l\'hai accettata.</p>' + okl.map(inboxCard).join("") + "</div>";
+    if (okl.length) h += '<div class="card"><h2>Da approvare (' + okl.length + ')</h2><p class="small muted">Spese divise inserite da altre persone con la stessa categoria che hai tu. Se le hai pagate tu, scegli da quale conto. <b>Accetta</b> e finiscono tra i tuoi movimenti (con il debito), <b>Rifiuta</b> e l\'altra persona vede che non l\'hai accettata.</p>' + okl.map(inboxCard).join("") + "</div>";
     if (rev.length) h += '<div class="card"><h2>' + TRI + " Da rivedere (" + rev.length + ')</h2><p class="small muted">Spese di altre persone con una categoria o sottocategoria che tu non hai. Scegli dove metterle e accetta, oppure rifiuta.</p>' + rev.map(inboxCard).join("") + "</div>";
     var back = (state.inbox || []).filter(function (e) { return e.st; }).length;
     if (back) h += '<button class="linkbtn" type="button" data-ibback="1">Riprendi le spese ignorate o rifiutate (' + back + ")</button>";
@@ -5429,6 +5626,7 @@ var M = (function () {
       if (d1.fixignall) { d1.fixignall.split("|").forEach(function (k) { state.fixIgnored[k] = true; }); save(); renderAll(); return; }
       if (d1.ibback) { state.inbox.forEach(function (e) { e.st = ""; }); save(); renderAll(); return; }
       if (!ent) return;
+      if (d1.ibok && ibNeedsAcc(ent.m) && !ent.m.accountId) { toast("Scegli prima il conto da cui hai pagato"); var sel = document.querySelector('[data-ibacc="' + ent.id + '"]'); if (sel) { sel.scrollIntoView({ block: "center" }); sel.focus(); } return; }
       if (d1.ibok) { state.movements.push(ent.m); state.inbox = state.inbox.filter(function (e) { return e !== ent; }); save(); renderAll(); toast("Spesa accettata"); return; }
       if (d1.ibno) { ent.st = "rej"; save(); renderAll(); toast("Rifiutata: l'altra persona lo vedrà"); return; }
       if (d1.ibig) { ent.st = "ign"; save(); renderAll(); toast("Ignorata: la riprendi dal fondo di questa pagina"); return; }
@@ -5475,6 +5673,11 @@ var M = (function () {
     if ((t.id === "csvFileRep" || t.id === "csvFileAdd") && t.files && t.files[0]) { importCSVFile(t.files[0], t.id === "csvFileAdd" ? "append" : "replace"); t.value = ""; return; }
     if (t.id === "bkEvery") { state.prefs.backupEvery = +t.value; save(); renderAll(); return; }
     if (t.id === "hideSw") { state.prefs.hide = t.checked; save(); renderAll(); toast(state.prefs.hide ? "Saldi nascosti" : "Saldi visibili"); return; }
+    if (t.dataset && t.dataset.ibacc) {
+      var ia = (state.inbox || []).filter(function (e) { return e.id === t.dataset.ibacc; })[0];
+      if (ia) { ia.m.accountId = t.value; save(); renderAll(); }
+      return;
+    }
     if (t.dataset && (t.dataset.ibcat || t.dataset.ibsub)) {
       var ie = (state.inbox || []).filter(function (e) { return e.id === (t.dataset.ibcat || t.dataset.ibsub); })[0];
       if (ie) { if (t.dataset.ibcat) { ie.m.catId = t.value; ie.m.subId = ""; } else ie.m.subId = t.value; ie.warn = ""; save(); renderAll(); }
@@ -5802,6 +6005,7 @@ var M = (function () {
     else if (k === "stcov") { stCov = v === "1"; stSel = -1; }
     else if (k === "subn") subN = v;
     else if (k === "subcat") subCat = v;
+    else if (k === "subsel") subSel = v;
     else if (k === "subview") subView = v;
     else if (k === "submonth") subMonth = v;
     else if (k === "cmpb") cmpB = v;
@@ -6353,6 +6557,15 @@ var M = (function () {
 
   /* ============ Novità e guida (v39) ============ */
   var CHANGELOG = [
+    { v: 43, d: "28 nov 2026", t: "Spese con le persone: aperte e chiuse", items: [
+      "Nei Movimenti ogni spesa divisa ha ora una riga colorata che dice chi ha pagato e chi deve: verde = ti devono, arancione = devi tu, grigio = già saldata.",
+      "Quando registri un saldo, le spese si chiudono da sole, dalle più vecchie: se vi pareggiate si chiude tutto, se è parziale restano aperte le più recenti.",
+      "Nella scheda di una persona vedi Da saldare / Chiuse / Tutte, puoi filtrare per categoria o tag (es. il weekend) e selezionare a mano le spese.",
+      "Scelte le spese, vedi subito quanto ammontano e con «Salda solo queste» le chiudi con un saldo." ] },
+    { v: 42, d: "22 nov 2026", t: "Conto sulle spese degli altri e filtro sottocategoria", items: [
+      "Se un'altra persona inserisce una spesa che hai pagato tu, in Da sistemare scegli da quale conto sono usciti i soldi: finché non lo scegli non puoi accettare.",
+      "Nei Movimenti puoi filtrare per sottocategoria da sola, senza scegliere prima la categoria: vedi insieme tutte le categorie che hanno quel nome (es. «One Piece»).",
+      "Nei grafici Sottocategorie c'è lo stesso filtro, con il totale di tutte le categorie insieme. L'elenco resta diviso per categoria e sottocategoria." ] },
     { v: 41, d: "20 nov 2026", t: "Menu Altro più ordinato", items: [
       "Il menu Altro ora ha dei gruppi con un titolo: Il tuo denaro, Persone, Controlli, App.",
       "In alto c'è una barra di ricerca: scrivi per esempio «fondi», «backup» o «tag» e vai dritto lì.",
@@ -6411,7 +6624,7 @@ var M = (function () {
       $("newsAll").addEventListener("click", function () { closeSheet(); showTab("news"); });
     });
   }
-  var GUIDE_ICO = { "Per iniziare": ["checklist", "t3"], "Registrare un movimento": ["receipt", "t1"], "Modelli rapidi": ["bolt", "t3"], "Budget e fondi": ["coins", "t1"], "Spese divise con altre persone": ["users", "t2"], "Gruppi": ["users", "t2"], "Crediti e debiti (prestiti)": ["balance", "t4"], "Accollo il costo": ["balance", "t4"], "Da sistemare e avvisi": ["bell", "t4"], "Grafici e simulazione": ["chart", "t2"], "Importare, esportare, backup": ["archive", "t3"], "Personalizzare l'app": ["sliders", "t2"], "Icone e colori delle categorie": ["folder", "t1"], "Persone con account (la S)": ["user", "t2"], "Approvare le spese degli altri": ["checklist", "t4"], "Allocazione ai fondi e previsione": ["calendar", "t1"], "Allegati e detraibili": ["camera", "t5"], "Spazi condivisi": ["space", "t2"], "Modifica in blocco": ["layers", "t5"], "Il menu Altro e la ricerca": ["sliders", "t2"] };
+  var GUIDE_ICO = { "Per iniziare": ["checklist", "t3"], "Registrare un movimento": ["receipt", "t1"], "Modelli rapidi": ["bolt", "t3"], "Budget e fondi": ["coins", "t1"], "Spese divise con altre persone": ["users", "t2"], "Gruppi": ["users", "t2"], "Crediti e debiti (prestiti)": ["balance", "t4"], "Accollo il costo": ["balance", "t4"], "Da sistemare e avvisi": ["bell", "t4"], "Grafici e simulazione": ["chart", "t2"], "Importare, esportare, backup": ["archive", "t3"], "Personalizzare l'app": ["sliders", "t2"], "Icone e colori delle categorie": ["folder", "t1"], "Persone con account (la S)": ["user", "t2"], "Approvare le spese degli altri": ["checklist", "t4"], "Allocazione ai fondi e previsione": ["calendar", "t1"], "Allegati e detraibili": ["camera", "t5"], "Spazi condivisi": ["space", "t2"], "Modifica in blocco": ["layers", "t5"], "Il menu Altro e la ricerca": ["sliders", "t2"], "Spese inserite da altri": ["users", "t2"], "Spese aperte e saldi parziali": ["users", "t2"], "Filtro per sottocategoria": ["layers", "t5"] };
   function decorateGuide() {
     Array.prototype.forEach.call(document.querySelectorAll("#view-help details.accd > summary"), function (s) {
       if (s.querySelector(".ic")) return; var b = s.querySelector("b"), g = b && GUIDE_ICO[b.textContent.trim()]; if (g) s.insertAdjacentHTML("afterbegin", ico(g[0], g[1]));
