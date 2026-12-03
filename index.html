@@ -362,6 +362,10 @@ body.sel-on #view-mov { padding-bottom: 170px; }
 .good { color: var(--good); }
 .pill.warn { background: var(--bad-soft); color: var(--bad); }
 .pill.ok { background: var(--good-soft); color: var(--good); }
+.lkbox { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; margin: 8px 0; }
+.sdot { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .68rem; font-weight: 700; vertical-align: middle; }
+.pill.sal { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+.pill.gl { background: var(--accent-soft, #dff1ec); color: var(--accent); font-weight: 600; }
 .pill.amber { background: var(--warn-soft); color: var(--warn); }
 
 .delta { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); }
@@ -422,6 +426,15 @@ h3 { font-size: 1rem; }
 .code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.78rem; background: var(--surface-2); border-radius: 10px; padding: 10px 12px; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
 ul.rules { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--ink-2); }
 
+/* ---- allocazione e standard (v44) ---- */
+.aprow { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); }
+.aplist .aprow:first-child { border-top: 0; }
+.aprow .nm { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.aprow input.num { width: 7.5em; text-align: right; }
+.apck { width: 28px; flex: none; display: flex; justify-content: center; }
+.apck input { width: 22px; height: 22px; accent-color: var(--accent); }
+.apq { flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.apsum { position: sticky; bottom: -1px; background: var(--surface); border-top: 2px solid var(--accent); padding: 8px 0 2px; margin-top: 8px; z-index: 2; }
 /* ---- spese aperte / chiuse con le persone (v43) ---- */
 .item.o-me { border-left: 4px solid var(--accent); padding-left: 10px; }
 .item.o-oth { border-left: 4px solid var(--warn); padding-left: 10px; }
@@ -957,7 +970,7 @@ if ("serviceWorker" in navigator) window.addEventListener("load", function () { 
     <details class="card accd"><summary><span class="st"><b>Importare, esportare, backup</b></span><span class="chv" aria-hidden="true"></span></summary><div class="accbody"><p>In <b>Settaggi</b> puoi importare le spese da un file CSV (quello che si apre con Excel) o esportarle. Fai ogni tanto un <b>backup</b>: è una copia dei tuoi dati che puoi ripristinare in caso di problemi.</p></div></details>
     <details class="card accd"><summary><span class="st"><b>Persone con account (la S)</b></span><span class="chv" aria-hidden="true"></span></summary><div class="accbody"><p>Una persona può avere un <b>account</b> sull'app, come tua moglie o la tua ragazza. Quando la crei (in Persone e saldi, nel modulo della spesa o in un gruppo) puoi scrivere la sua email; oppure apri la sua scheda e usa <b>Account Supabase</b>. Serve che abbia già un account.</p><ul><li>Accanto al nome vedi una <b>S</b>: vuol dire «ha un account».</li><li>Una spesa divisa con lei diventa un <b>debito</b> anche sul suo telefono, e il contrario.</li><li>Ognuno modifica o cancella solo ciò che ha inserito lui.</li></ul><p>Chi non ha un account (tua madre, un amico) resta una persona normale: tutto funziona solo sul tuo telefono.</p></div></details>
     <details class="card accd"><summary><span class="st"><b>Approvare le spese degli altri</b></span><span class="chv" aria-hidden="true"></span></summary><div class="accbody"><p>Le spese divise inserite da una persona con account arrivano in <b>Da sistemare</b>, con la sua categoria e sottocategoria.</p><ul><li><b>Da approvare</b>: hai la stessa categoria. Premi <b>Accetta</b> e la spesa entra nei tuoi movimenti con il debito.</li><li><b>Da rivedere</b> (triangolino giallo): la categoria o la sottocategoria non ce l'hai. Scegli dove metterla e poi accetta.</li><li><b>Rifiuta</b>: la spesa esce dalla tua lista e l'altra persona vede che non l'hai accettata. <b>Ignora</b> la mette da parte: la riprendi dal fondo della pagina.</li></ul></div></details>
-    <details class="card accd"><summary><span class="st"><b>Allocazione ai fondi e previsione</b></span><span class="chv" aria-hidden="true"></span></summary><div class="accbody"><p>Il budget di un mese è una <b>previsione</b>: non muove i fondi. Quando arriva lo stipendio vai in <b>Budget › Mese</b> e premi <b>Alloca ai fondi</b>: l'app usa lo stipendio ricevuto e adatta le categorie in proporzione. Poi puoi correggere le cifre a mano.</p><p>Sotto trovi <b>Da allocare (conti − fondi)</b>: dopo l'allocazione dovrebbe essere zero.</p><p>Con <b>Previsione per tutto l'anno</b> scrivi uno stipendio ipotetico e crei i budget dei mesi che mancano. Restano previsioni che puoi cambiare mese per mese.</p></div></details>
+    <details class="card accd"><summary><span class="st"><b>Allocazione ai fondi e previsione</b></span><span class="chv" aria-hidden="true"></span></summary><div class="accbody"><p>Il budget di un mese è una <b>previsione</b>: non muove i fondi. In <b>Budget › Mese</b>, in fondo, c'è <b>Standard e previsione dell'anno</b>: scrivi una volta lo stipendio standard e come lo dividi tra i fondi, e l'app lo mette in tutti i mesi che mancano. Per un mese speciale (tredicesima, bonus) apri quel mese e cambia le cifre.</p><p>Quando arriva lo stipendio vero premi <b>Alloca ai fondi</b>: scegli quanto allocare (di solito tutto il <b>Da allocare</b>, cioè conti − fondi) e controlla la ripartizione. Se la somma non torna, con <b>Dividi in parti uguali</b> o <b>in proporzione</b> distribuisci la differenza <b>solo sui fondi che spunti</b> (i fondi che non tocchi mai li lasci senza spunta), oppure scrivi le cifre a mano. L'allocazione conta dal giorno in cui la fai. Dopo, il Da allocare dovrebbe essere zero.</p><p><b>Saldi e spese di altre persone.</b> Le voci inserite da un'altra persona hanno un pallino con la S. Quando saldi, il saldo dice quante spese chiude e quali; ogni spesa chiusa dice da quale saldo. In Settaggi › Parametri scegli se chiudere prima le spese più vecchie, più recenti o più piccole. I saldi registrati dall'altra persona arrivano in «Da sistemare»: scegli il conto e confermi, così hai un solo movimento di cassa per pagamento.</p></div></details>
     <details class="card accd"><summary><span class="st"><b>Allegati e detraibili</b></span><span class="chv" aria-hidden="true"></span></summary><div class="accbody"><p>In ogni movimento puoi aggiungere <b>allegati</b> (foto di scontrini o PDF). Sono salvati solo su questo telefono. Se la spesa è detraibile accendi <b>Detraibile</b>: finisce da sola nell'elenco delle spese detraibili, mentre gli allegati restano comunque dove li hai messi.</p></div></details>
     <details class="card accd"><summary><span class="st"><b>Spese aperte e saldi parziali</b></span><span class="chv" aria-hidden="true"></span></summary><div class="accbody"><p>Ogni spesa divisa è <b>aperta</b> finché non è stata saldata. Nei Movimenti la riga colorata a sinistra ti dice subito come stai messo: <b>verde</b> = la persona ti deve, <b>arancione</b> = devi tu, <b>grigio</b> = saldata. Quando registri un saldo, l'app chiude le spese <b>dalla più vecchia</b>; se il saldo è parziale restano aperte le più recenti. Per decidere tu, apri la persona (Persone e saldi), tocca le caselle accanto alle spese (o filtra per categoria o tag e usa «Seleziona tutte»), guarda l'importo e premi <b>Salda solo queste</b>. La scelta fatta a mano resta sul tuo telefono: sull'altro telefono lo stesso saldo chiude le spese in ordine di data.</p></div></details>
     <details class="card accd"><summary><span class="st"><b>Spese inserite da altri</b></span><span class="chv" aria-hidden="true"></span></summary><div class="accbody"><p>Di solito la spesa che paghi tu la inserisci tu. Se però la inserisce un'altra persona con il suo account, la trovi in <b>Da sistemare</b>. Se l'hai pagata tu, prima di accettare scegli da quale <b>conto</b> sono usciti i soldi. Puoi sempre cambiare categoria e sottocategoria, oppure rifiutare o ignorare.</p></div></details>
@@ -1274,10 +1287,12 @@ var M = (function () {
 
   /* ---------- Fondi (uno per categoria) ---------- */
   // saldo = iniziale + allocazioni mensili (mesi fino a mk) + allocazioni/spostamenti manuali (fino a date) - spesa netta (fino a date)
+  // l'allocazione di un mese conta dal giorno in cui l'hai fatta (appliedOn); se manca (dati vecchi) dal 1° del mese
+  function allocDate(k, b) { return b.appliedOn || (k + "-01"); }
   function fundParts(s, catId, cut) {
     var c = byId(s.categories, catId);
     var opening = c ? (+c.fundOpening || 0) : 0, alloc = 0, ev = 0, net = 0;
-    Object.keys(s.budgets).forEach(function (k) { if (k <= cut.mk && s.budgets[k].applied !== false) { var v = s.budgets[k].alloc[catId]; if (v) alloc += v; } });
+    Object.keys(s.budgets).forEach(function (k) { var b0 = s.budgets[k]; if (b0.applied !== false && allocDate(k, b0) <= cut.date) { var v = b0.alloc[catId]; if (v) alloc += v; } });
     (s.fundEvents || []).forEach(function (e) { if (e.catId === catId && e.date <= cut.date) ev += e.amount; });
     s.movements.forEach(function (m) {
       if (m.catId !== catId || m.date > cut.date) return;
@@ -1291,7 +1306,8 @@ var M = (function () {
   // saldo precedente + nuove allocazioni - spesa netta = nuovo saldo, per un mese
   function fundMonth(s, catId, mk) {
     var prev = fundEOM(s, catId, prevMonthKey(mk)).balance;
-    var b = s.budgets[mk], planned = b && b.applied !== false && b.alloc[catId] ? b.alloc[catId] : 0, ev = 0, net = 0;
+    var planned = 0, ev = 0, net = 0;
+    Object.keys(s.budgets).forEach(function (k) { var b0 = s.budgets[k]; if (b0.applied !== false && allocDate(k, b0).slice(0, 7) === mk && b0.alloc[catId]) planned += b0.alloc[catId]; });
     (s.fundEvents || []).forEach(function (e) { if (e.catId === catId && e.date.slice(0, 7) === mk) ev += e.amount; });
     s.movements.forEach(function (m) {
       if (m.catId !== catId) return;
@@ -1536,7 +1552,7 @@ var M = (function () {
   "use strict";
 
   /* ============ Costanti ============ */
-  var APP_VERSION = "43 (28 nov 2026, 12:00)";
+  var APP_VERSION = "46 (3 dic 2026, 10:00)";
   var KEY3 = "mie-finanze-v3", KEY2 = "mie-finanze-v2", KEY1 = "mie-finanze-v1";
   var SAFE = "Spese di sicurezza";
   var CAT_DEFAULTS = ["Spese generiche", "Trasporti", "Investimenti", "Uscite", "Viaggi", "Casa", SAFE];
@@ -2204,9 +2220,10 @@ var M = (function () {
       title = m.desc || (m.subId ? subName(m.subId) : catName(m.catId)); sub = catName(m.catId) + (m.subId ? " › " + subName(m.subId) : "") + " · pagata da " + (m.by || "altri") + " · " + shortDate(m.date);
       amt = '<span class="a num cov">' + nf.format(m.amount) + "</span>"; pill = '<span class="pill amber">Pagata da altri</span>';
     } else if (m.type === "settle") {
-      title = m.desc || (m.dir === "in" ? "Saldo ricevuto da " : "Saldo pagato a ") + personName(m.pid); sub = (m.accountId ? accName(m.accountId) : "Pagamento diretto tra persone") + (m.groupId ? " · " + groupName(m.groupId) : "") + " · " + shortDate(m.date);
+      title = m.desc || (m.dir === "in" ? "Saldo ricevuto da " : "Saldo pagato a ") + personName(m.pid); sub = (m.accountId ? accName(m.accountId) + (m.dir === "in" ? " · entrata di cassa" : " · uscita di cassa") : "Solo debito/credito, nessun conto toccato") + (m.groupId ? " · " + groupName(m.groupId) : "") + " · " + shortDate(m.date);
       amt = m.dir === "in" ? '<span class="a in num">+' + nf.format(m.amount) + "</span>" : '<span class="a num">−' + nf.format(m.amount) + "</span>";
-      pill = '<span class="pill amber">Saldo</span>';
+      pill = '<span class="pill sal">⇄ Saldo</span>';
+      var lkn = lgSetLinks(m); if (lkn.length) sub += " · chiude " + plural(lkn.length, "spesa", "spese");
     } else if (m.type === "income") {
       title = m.desc || m.incType; sub = m.incType + (m.by ? " · versato da " + m.by : "") + " · " + accName(m.accountId) + " · " + shortDate(m.date);
       amt = '<span class="a in num">+' + nf.format(m.amount) + "</span>";
@@ -2218,6 +2235,10 @@ var M = (function () {
       if (m.split) pill = '<span class="pill acc">Divisa</span>';
       if (m.type === "refund") { amt = '<span class="a in num">+' + nf.format(m.amount) + "</span>"; pill = '<span class="pill acc">Rimborso</span>'; }
       else amt = '<span class="a num">−' + nf.format(m.amount) + "</span>";
+    }
+    if (m.gl) {
+      pill += ' <span class="sdot" role="img" aria-label="Inserita da ' + esc(personName(m.gl)) + '" title="Inserita da ' + esc(personName(m.gl)) + '">S</span>';
+      if (m.type === "expense" && m.split && m.split.payer === "me" && !m.accountId) sub += " · scegli il conto";
     }
     if (m.au && sp.cur !== "p") sub += " · di " + m.au;
     if (m.rjby) sub += " · rifiutata da " + personName(m.rjby);
@@ -2366,44 +2387,152 @@ var M = (function () {
   function applyHTML(b, mk, rec) {
     var ap = b.applied !== false, rc = M.reconcile(state, todayISO()), h = '<div class="card"><h2>Allocazione ai fondi</h2>';
     if (ap) {
-      h += '<p class="hint"><b>Fatta.</b> Le cifre di questo mese sono già dentro i fondi.</p>' +
+      h += '<p class="hint"><b>Fatta' + (b.appliedOn ? " il " + esc(fullDate(b.appliedOn)) : "") + ".</b> Le cifre di questo mese sono già dentro i fondi.</p>" +
         '<div class="kv"><span>Da allocare (conti − fondi)</span><b class="num ' + (Math.abs(rc.diff) < 0.005 ? "pos" : "") + '">' + nf.format(rc.diff) + "</b></div>" +
-        '<p class="small muted">' + (Math.abs(rc.diff) < 0.005 ? "Fondi e conti sono allineati." : "Per allinearli, correggi le cifre di questo mese oppure usa «Alloca denaro» nei Fondi.") + '</p>' +
+        '<p class="small muted">' + (Math.abs(rc.diff) < 0.005 ? "Fondi e conti sono allineati." : "Per allinearli usa «Alloca denaro» nei Fondi, oppure togli questa allocazione e rifalla.") + "</p>" +
         '<button class="btn ghost small" type="button" data-bud="unapply">Togli dai fondi (torna previsione)</button>';
     } else {
-      h += '<p class="hint">Questo mese è ancora una <b>previsione</b>: non muove i fondi.' + (rec > 0 ? " Lo stipendio è arrivato (" + nf.format(rec) + "): quando premi il bottone uso questa cifra e adatto le categorie in proporzione. Poi puoi correggerle a mano." : " Quando arriva lo stipendio premi il bottone: userò la cifra ricevuta.") + "</p>" +
+      h += '<p class="hint">Questo mese è ancora una <b>previsione</b>: non muove i fondi. Quando arriva lo stipendio premi il bottone: scegli quanto allocare e come dividere l\'eventuale differenza dalla previsione.</p>' +
+        '<div class="kv"><span>Da allocare adesso (conti − fondi)</span><b class="num">' + nf.format(rc.diff) + "</b></div>" +
         '<button class="btn" type="button" data-bud="apply">Alloca ai fondi</button>';
     }
-    return h + "</div>";
+    return h + reconHints() + "</div>";
+  }
+  function lastSalary() {
+    var t = todayISO(), best = null;
+    state.movements.forEach(function (m) { if (countsAsSalary(m) && m.date <= t && (!best || m.date > best.date)) best = m; });
+    return best;
+  }
+  function openApply(mk) {
+    var b = state.budgets[mk]; if (!b) return;
+    var rc = M.reconcile(state, todayISO()), pool = rc.diff > 0.004 ? rc.diff : 0, sal = lastSalary();
+    var cats = state.categories.filter(function (c) { return c.active || (b.alloc[c.id] || 0) > 0; });
+    var base = pool > 0 ? pool : (sal ? sal.amount : (b.planned || 0));
+    var html = '<form id="apForm" novalidate><p class="hint">Quanto dello stipendio metti nei fondi? Le cifre per fondo partono dalla previsione. Se la somma è diversa, divido la differenza solo sui fondi che spunti.</p>' +
+      '<div class="kv"><span>Da allocare adesso (conti − fondi)</span><b class="num">' + nf.format(rc.diff) + "</b></div>" +
+      (sal ? '<div class="kv"><span>Ultimo stipendio ricevuto</span><b class="num">' + nf.format(sal.amount) + " · " + esc(shortDate(sal.date)) + "</b></div>" : "") +
+      '<div class="field"><label for="apAmt">Importo da allocare (€)</label><input id="apAmt" class="num" inputmode="decimal" value="' + (base > 0 ? numStr(base) : "") + '"></div>' +
+      '<div class="inl apq">' + (pool > 0 ? '<button class="btn ghost small" type="button" data-apq="pool">Tutto il da allocare (' + nf.format(pool) + ")</button>" : "") + (sal ? '<button class="btn ghost small" type="button" data-apq="sal">Lo stipendio (' + nf.format(sal.amount) + ")</button>" : "") + "</div>" +
+      '<div class="field"><label for="apDate">Data dell\'allocazione</label><input id="apDate" type="date" value="' + todayISO() + '"></div>' +
+      '<h3>Ripartizione tra i fondi</h3><p class="small muted">La casella a sinistra dice quali fondi ricevono la differenza. Puoi anche scrivere le cifre a mano.</p>' +
+      '<div class="aplist">' + cats.map(function (c) {
+        var v = b.alloc[c.id] || 0;
+        return '<div class="aprow"><label class="apck"><input type="checkbox" data-apck="' + esc(c.id) + '"' + (v > 0 ? " checked" : "") + ' aria-label="Includi ' + esc(c.name) + ' nella divisione"></label><span class="nm">' + esc(c.name) + '</span><input class="num" data-apv="' + esc(c.id) + '" inputmode="decimal" placeholder="0,00" value="' + (v ? numStr(v) : "") + '" aria-label="Importo per ' + esc(c.name) + '"></div>';
+      }).join("") + "</div>" +
+      '<div class="inl apq"><button class="btn ghost small" type="button" id="apEq">Dividi in parti uguali</button><button class="btn ghost small" type="button" id="apPr">Dividi in proporzione</button></div>' +
+      '<div class="apsum" id="apSum"></div><p class="err" id="apErr" role="alert"></p>' +
+      '<button class="btn" type="submit">Alloca ai fondi</button></form>';
+    openSheet("Alloca ai fondi · " + longMonth(new Date(+mk.slice(0, 4), +mk.slice(5) - 1, 1)), html, function () {
+      function vals() { var o = {}; cats.forEach(function (c) { var el = document.querySelector('[data-apv="' + c.id + '"]'); o[c.id] = el && el.value.trim() ? Math.max(0, parseAmount(el.value) || 0) : 0; }); return o; }
+      function put(o) { cats.forEach(function (c) { var el = document.querySelector('[data-apv="' + c.id + '"]'); if (el) el.value = o[c.id] > 0.004 ? numStr(r2(o[c.id])) : ""; }); upd(); }
+      function amt() { return Math.max(0, parseAmount($("apAmt").value) || 0); }
+      function picked() { return cats.filter(function (c) { var ck = document.querySelector('[data-apck="' + c.id + '"]'); return ck && ck.checked; }).map(function (c) { return c.id; }); }
+      function sumV(o) { return r2(Object.keys(o).reduce(function (a, k) { return a + o[k]; }, 0)); }
+      function upd() {
+        var a = amt(), v = vals(), sm = sumV(v), left = r2(a - sm), after = r2(rc.diff - sm);
+        $("apSum").innerHTML = '<div class="kv"><span>Distribuito</span><b class="num">' + nf.format(sm) + " / " + nf.format(a) + "</b></div>" +
+          '<div class="kv"><span>' + (left > 0.004 ? "Ancora da distribuire" : left < -0.004 ? "In eccesso" : "Differenza") + '</span><b class="num ' + (Math.abs(left) < 0.005 ? "pos" : left < 0 ? "neg" : "") + '">' + nf.format(Math.abs(left)) + "</b></div>" +
+          '<div class="kv"><span>Da allocare dopo</span><b class="num ' + (Math.abs(after) < 0.005 ? "pos" : "") + '">' + nf.format(after) + "</b></div>";
+      }
+      function split(prop) {
+        var a = amt(), v = vals(), ids = picked(); $("apErr").textContent = "";
+        if (!ids.length) { $("apErr").textContent = "Spunta almeno un fondo su cui dividere."; return; }
+        var left = r2(a - sumV(v)); if (Math.abs(left) < 0.005) { upd(); return; }
+        var w = {}, tw = 0; ids.forEach(function (id) { w[id] = prop ? v[id] : 1; tw += w[id]; });
+        if (!(tw > 0)) { ids.forEach(function (id) { w[id] = 1; }); tw = ids.length; }
+        if (left > 0) {
+          var rem = left; ids.forEach(function (id, i) { var add = i === ids.length - 1 ? rem : Math.floor(left * w[id] / tw * 100) / 100; rem = r2(rem - add); v[id] = r2(v[id] + add); });
+        } else {
+          var def = -left, pass = 0;
+          while (def > 0.004 && pass++ < 12) {
+            var op = ids.filter(function (id) { return v[id] > 0.004; }); if (!op.length) break;
+            var tw2 = op.reduce(function (x, id) { return x + (prop ? v[id] : 1); }, 0), d0 = def;
+            op.forEach(function (id) { var take = Math.min(v[id], Math.floor(d0 * (prop ? v[id] : 1) / tw2 * 100) / 100); if (take <= 0) take = Math.min(v[id], 0.01); v[id] = r2(v[id] - take); def = r2(def - take); });
+          }
+        }
+        put(v);
+      }
+      $("apAmt").addEventListener("input", upd);
+      Array.prototype.forEach.call(document.querySelectorAll("[data-apv]"), function (el) { el.addEventListener("input", upd); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-apq]"), function (el) { el.addEventListener("click", function () { $("apAmt").value = numStr(el.dataset.apq === "pool" ? pool : sal.amount); upd(); }); });
+      $("apEq").addEventListener("click", function () { split(false); });
+      $("apPr").addEventListener("click", function () { split(true); });
+      upd();
+      $("apForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var a = amt(), v = vals(), sm = sumV(v), dt = $("apDate").value || todayISO();
+        if (!(a > 0)) { $("apErr").textContent = "Scrivi quanto vuoi allocare."; return; }
+        if (sm - a > 0.005) { $("apErr").textContent = "Hai distribuito " + nf.format(r2(sm - a)) + " in più dell'importo. Riduci qualche fondo o usa «Dividi»."; return; }
+        if (dt > todayISO()) { $("apErr").textContent = "La data non può essere nel futuro."; return; }
+        var al = {}; Object.keys(b.alloc).forEach(function (k) { if (!(k in v)) al[k] = b.alloc[k]; });
+        Object.keys(v).forEach(function (k) { if (v[k] > 0.004) al[k] = r2(v[k]); });
+        b.alloc = al; b.planned = a; b.applied = true; b.appliedOn = dt;
+        save(); closeSheet(); renderAll(); toast("Allocato ai fondi: " + nf.format(sm));
+      });
+    });
+  }
+  // controlli sul "Da allocare": movimenti che spostano la cifra senza passare da un fondo
+  function reconHints() {
+    var t = todayISO(), all = {}, cats = {}, na = { n: 0, v: 0 }, nc = { n: 0, v: 0 }, out = "";
+    state.accounts.forEach(function (a) { all[a.id] = 1; }); state.categories.forEach(function (c) { cats[c.id] = 1; });
+    state.movements.forEach(function (m) {
+      if (m.date > t) return;
+      var ty = m.type, cash = ty === "income" || ty === "refund" || ty === "loan" || ty === "adjust" || ty === "settle" || (ty === "expense" && (!m.split || m.split.payer === "me"));
+      if (cash && !(m.accountId in all)) { na.n++; na.v += m.amount; }
+      if ((ty === "expense" || ty === "refund") && !cats[m.catId]) { nc.n++; nc.v += m.amount; }
+    });
+    if (na.n) out += '<p class="small hint">' + TRI + " " + plural(na.n, "movimento", "movimenti") + " senza conto (" + nf.format(r2(na.v)) + "): non " + (na.n === 1 ? "muove" : "muovono") + " nessun conto e cambia" + (na.n === 1 ? "" : "no") + " il «Da allocare». Aprili e scegli il conto.</p>";
+    if (nc.n) out += '<p class="small hint">' + TRI + " " + plural(nc.n, "spesa", "spese") + " senza categoria valida (" + nf.format(r2(nc.v)) + "): non " + (nc.n === 1 ? "tocca" : "toccano") + " nessun fondo.</p>";
+    return out;
   }
   var yrArm = false;
+  function stdData() {
+    var std = state.prefs && state.prefs.std, mk = monthKey(view), src = state.budgets[mk] || latestBudgetBefore(M.addMonthKey(mk, 1)) || null;
+    return std ? { sal: +std.salary || 0, alloc: std.alloc || {} } : { sal: src ? src.planned : 0, alloc: src ? src.alloc : {} };
+  }
+  function stdRead() {
+    var o = { salary: Math.max(0, parseAmount(($("yrPlan") || {}).value) || 0), alloc: {} };
+    Array.prototype.forEach.call(document.querySelectorAll("[data-std]"), function (el) { var v = el.value.trim() ? parseAmount(el.value) : 0; if (v > 0) o.alloc[el.dataset.std] = r2(v); });
+    return o;
+  }
+  function stdLive() {
+    var el = $("stdLeft"); if (!el) return;
+    var d = stdRead(), sm = r2(Object.keys(d.alloc).reduce(function (a, k) { return a + d.alloc[k]; }, 0)), left = r2(d.salary - sm);
+    el.className = "num " + (Math.abs(left) < 0.005 ? "pos" : left < 0 ? "neg" : ""); el.textContent = nf.format(left);
+    var lb = $("stdLeftLbl"); if (lb) lb.textContent = left < -0.004 ? "Assegnato in più dello stipendio" : "Stipendio non ancora assegnato";
+  }
+  function stdSave() { var d = stdRead(); state.prefs.std = { salary: d.salary, alloc: d.alloc }; save(); stdLive(); }
   function yearHTML() {
-    var y0 = +todayISO().slice(0, 4), mk = monthKey(view), b = state.budgets[mk] || latestBudgetBefore(M.addMonthKey(mk, 1)), cur = todayISO().slice(0, 7);
-    var h = '<div class="card"><h2>Previsione per tutto l\'anno</h2><p class="small muted">Scegli uno stipendio ipotetico: creo i budget dei mesi che mancano con le stesse proporzioni' + (b ? " di quelli di " + esc(longMonth(new Date(+(state.budgets[mk] ? mk : latestKey(mk)).slice(0, 4), +(state.budgets[mk] ? mk : latestKey(mk)).slice(5) - 1, 1))) : "") + '. Restano <b>previsioni</b>: i fondi si muovono solo quando alloco il mese. Poi puoi modificare ogni mese a mano.</p>';
-    h += '<div class="field"><label for="yrPlan">Stipendio ipotizzato (€)</label><input id="yrPlan" class="num" inputmode="decimal" value="' + (b ? numStr(b.planned) : "") + '"></div>' +
+    var y0 = +todayISO().slice(0, 4), d = stdData(), cats = state.categories.filter(function (c) { return c.active; });
+    var h = '<div class="card"><h2>Standard e previsione dell\'anno</h2><p class="small muted">Scrivi <b>una volta</b> lo stipendio standard e come lo dividi tra i fondi: lo applico a tutti i mesi che mancano. Sono solo <b>previsioni</b>: i fondi si muovono quando premi «Alloca ai fondi» dopo lo stipendio vero. Per un mese con tredicesima o bonus apri quel mese e cambia stipendio e cifre.</p>';
+    h += '<div class="field"><label for="yrPlan">Stipendio standard al mese (€)</label><input id="yrPlan" class="num" inputmode="decimal" value="' + (d.sal ? numStr(d.sal) : "") + '"></div>' +
+      '<h3>Come lo divido tra i fondi</h3><div class="aplist">' + cats.map(function (c) {
+        var v = d.alloc[c.id] || 0;
+        return '<div class="aprow"><span class="nm">' + esc(c.name) + '</span><input class="num" data-std="' + esc(c.id) + '" inputmode="decimal" placeholder="0,00" value="' + (v ? numStr(v) : "") + '" aria-label="Standard per ' + esc(c.name) + '"></div>';
+      }).join("") + "</div>" +
+      '<div class="kv"><span id="stdLeftLbl">Stipendio non ancora assegnato</span><b id="stdLeft" class="num"></b></div>' +
       '<div class="field"><label for="yrYear">Anno</label><select id="yrYear"><option value="' + y0 + '">' + y0 + '</option><option value="' + (y0 + 1) + '">' + (y0 + 1) + "</option></select></div>" +
       '<p class="err" id="yrErr" role="alert"></p>' +
       '<button class="btn" type="button" data-bud="yr:new">Crea i mesi mancanti</button>' +
       '<button class="btn ghost" type="button" data-bud="yr:over">' + (yrArm ? "Tocca ancora: sostituisco le previsioni" : "Rifai tutte le previsioni non ancora allocate") + "</button>" +
       '<p class="hint">I mesi già allocati ai fondi e quelli passati non vengono toccati.</p></div>';
+    setTimeout(stdLive, 0);
     return h;
   }
   function latestKey(mk) { var keys = Object.keys(state.budgets).filter(function (k) { return k < mk; }).sort(); return keys.length ? keys[keys.length - 1] : mk; }
   function yearAction(kind) {
-    var v = parseAmount($("yrPlan").value), y = +$("yrYear").value, mk = monthKey(view), cur = todayISO().slice(0, 7);
-    var src = state.budgets[mk] || latestBudgetBefore(M.addMonthKey(mk, 1)) || null;
-    if (!(v > 0)) { $("yrErr").textContent = "Inserisci lo stipendio ipotizzato."; return; }
-    if (kind === "over" && !yrArm) { yrArm = true; renderAll(); return; }
+    var d = stdRead(), y = +$("yrYear").value, cur = todayISO().slice(0, 7), sm = r2(Object.keys(d.alloc).reduce(function (a, k) { return a + d.alloc[k]; }, 0));
+    if (!(d.salary > 0)) { $("yrErr").textContent = "Inserisci lo stipendio standard."; return; }
+    if (sm - d.salary > 0.005) { $("yrErr").textContent = "Hai assegnato " + nf.format(r2(sm - d.salary)) + " in più dello stipendio standard."; return; }
+    state.prefs.std = { salary: d.salary, alloc: d.alloc };
+    if (kind === "over" && !yrArm) { yrArm = true; save(); renderAll(); return; }
     yrArm = false;
-    var n = 0, f = src && src.planned > 0 ? v / src.planned : 1;
+    var n = 0;
     for (var m = 1; m <= 12; m++) {
       var k = y + "-" + ("0" + m).slice(-2); if (k < cur) continue;
       var ex = state.budgets[k];
       if (ex && (kind === "new" || ex.applied !== false)) continue;
-      var nb = { planned: v, alloc: {}, applied: false };
-      if (src) Object.keys(src.alloc).forEach(function (c) { nb.alloc[c] = r2((src.alloc[c] || 0) * f); });
-      if (src) spreadResidual(nb);
-      state.budgets[k] = nb; n++;
+      state.budgets[k] = { planned: d.salary, alloc: clone(d.alloc), applied: false }; n++;
     }
     save(); renderAll(); toast(n ? plural(n, "mese preparato", "mesi preparati") : "Nessun mese da preparare");
   }
@@ -3023,7 +3152,7 @@ var M = (function () {
     });
     $("mNone").hidden = any || !q;
   }
-  document.addEventListener("input", function (ev) { if (ev.target && ev.target.id === "mSearch") menuFilter(); });
+  document.addEventListener("input", function (ev) { if (ev.target && ev.target.id === "mSearch") menuFilter(); if (ev.target && (ev.target.id === "yrPlan" || (ev.target.dataset && ev.target.dataset.std))) stdLive(); });
   function countUse(pred) { return state.movements.filter(pred).length + state.recurring.filter(function (r) { return pred(r.tpl); }).length; }
 
   function entitySheet(cfg) {
@@ -3680,7 +3809,7 @@ var M = (function () {
             return err("Attenzione: hai già un movimento uguale (" + movTitle(dm) + ", " + nf.format(dm.amount) + ", " + shortDate(dm.date) + "). Se è davvero un altro, tocca «Salva comunque». Le note non contano nel controllo.");
           }
         }
-        if (feat("odd") && t === "expense") {
+        if (feat("odd") && state.prefs.oddAsk !== false && t === "expense") {
           var od = oddFor(o, ed ? ed.id : "");
           if (od && !oddWarned) { oddWarned = true; subBtn.textContent = "Salva comunque"; return err("Importo insolito: in «" + catName(o.catId) + "» di solito spendi circa " + nf.format(od.med) + " (su " + od.n + " spese) e hai scritto " + nf.format(o.amount) + ". Se è giusto tocca «Salva comunque»."); }
         }
@@ -3767,8 +3896,32 @@ var M = (function () {
     if (m.type === "refund" && m.split.payer && m.split.payer !== "me") return m.split.payer === pid ? m.amount : 0;
     return 0;
   }
+  function lgOrd() { var o = state.prefs && state.prefs.stlOrd; return o === "new" || o === "small" ? o : "old"; }
+  /* calcola quali voci restano aperte dato un elenco di spese e di saldi; ord = quali si chiudono per prime */
+  function lgSolve(items, sets, ord) {
+    var idx = {}; items.forEach(function (it) { idx[it.m.id] = it; });
+    var covered = {}, N = 0;
+    sets.forEach(function (st) {
+      var cv = (st.m.cov || []).filter(function (id) { return idx[id] && !covered[id]; });
+      if (!cv.length) { N += st.c; return; }
+      var cK = 0; cv.forEach(function (id) { covered[id] = st.m.id; cK += idx[id].c; });
+      N += cK + st.c;
+    });
+    var pool = items.filter(function (it) { return !covered[it.m.id]; });
+    pool.forEach(function (it) { N += it.c; });
+    var seq = pool.slice();
+    if (ord === "old") seq.reverse();
+    else if (ord === "small") seq.sort(function (a, b) { return Math.abs(b.c) - Math.abs(a.c) || (a.m.date < b.m.date ? 1 : -1); });
+    var T = Math.abs(N), dir = N > 0 ? 1 : -1, run = 0, reached = T < 0.005, open = {};
+    seq.forEach(function (it) {
+      if (reached) { open[it.m.id] = 0; return; }
+      run += it.c * dir;
+      if (run >= T - 0.005) { open[it.m.id] = r2(Math.max(0, Math.abs(it.c) - (run - T))); reached = true; } else open[it.m.id] = Math.abs(it.c);
+    });
+    return { covered: covered, N: N, open: open };
+  }
   function lgBuild(extra) {
-    var today = todayISO(), L = { st: state, by: {}, mv: {} }, pids = {}, movs = extra ? state.movements.concat([extra]) : state.movements;
+    var today = todayISO(), L = { st: state, by: {}, mv: {}, sm: {} }, pids = {}, movs = extra ? state.movements.concat([extra]) : state.movements, ord = lgOrd();
     movs.forEach(function (m) {
       if (m.date > today) return;
       if (m.type === "settle") { if (m.pid) pids[m.pid] = 1; }
@@ -3778,34 +3931,31 @@ var M = (function () {
       var items = [], sets = [];
       movs.forEach(function (m, ix) {
         if (m.date > today) return;
-        if (m.type === "settle") { if (m.pid === pid) sets.push({ m: m, c: lgC(m, pid), ix: ix }); return; }
+        if (m.type === "settle") { if (m.pid === pid) sets.push({ m: m, c: lgC(m, pid), ix: ix, links: [] }); return; }
         var c = lgC(m, pid); if (Math.abs(c) < 0.005) return;
-        items.push({ m: m, c: c, ix: ix, open: 0, state: "closed", by: "" });
+        items.push({ m: m, c: c, ix: ix, open: 0, state: "closed", by: "", cby: "" });
       });
       var cmp = function (a, b) { return a.m.date < b.m.date ? -1 : a.m.date > b.m.date ? 1 : a.ix - b.ix; };
       items.sort(cmp); sets.sort(cmp);
-      var idx = {}; items.forEach(function (it) { idx[it.m.id] = it; });
-      var covered = {}, N = 0;
-      sets.forEach(function (st) {
-        var cv = (st.m.cov || []).filter(function (id) { return idx[id] && !covered[id]; });
-        if (!cv.length) { N += st.c; return; }
-        var cK = 0; cv.forEach(function (id) { covered[id] = st.m.id; idx[id].by = st.m.id; cK += idx[id].c; });
-        N += cK + st.c;
+      var r = lgSolve(items, sets, ord);
+      items.forEach(function (it) {
+        it.by = r.covered[it.m.id] || ""; it.open = r.open[it.m.id] || 0;
+        it.state = it.open < 0.005 ? "closed" : it.open >= Math.abs(it.c) - 0.005 ? "open" : "part"; if (it.state === "closed") it.open = 0;
+        L.mv[it.m.id + "|" + pid] = it;
       });
-      var pool = items.filter(function (it) { return !covered[it.m.id]; });
-      pool.forEach(function (it) { N += it.c; });
-      var T = Math.abs(N), dir = N > 0 ? 1 : -1, run = 0, reached = T < 0.005, i;
-      for (i = pool.length - 1; i >= 0; i--) {
-        var it = pool[i];
-        if (reached) { it.open = 0; continue; }
-        run += it.c * dir;
-        if (run >= T - 0.005) { it.open = r2(Math.max(0, Math.abs(it.c) - (run - T))); reached = true; } else it.open = Math.abs(it.c);
-      }
-      items.forEach(function (it) { it.state = it.open < 0.005 ? "closed" : it.open >= Math.abs(it.c) - 0.005 ? "open" : "part"; if (it.state === "closed") it.open = 0; L.mv[it.m.id + "|" + pid] = it; });
-      L.by[pid] = { pid: pid, items: items, sets: sets, net: r2(N) };
+      /* collegamento saldo → spese chiuse (e spesa → saldo che l'ha chiusa) */
+      var seen = {};
+      sets.forEach(function (st, k) {
+        L.sm[st.m.id] = st;
+        var sub = items.filter(function (it) { return it.m.date <= st.m.date; }), rr = lgSolve(sub, sets.slice(0, k + 1), ord);
+        sub.forEach(function (it) { if (!seen[it.m.id] && (rr.covered[it.m.id] || (rr.open[it.m.id] || 0) < 0.005)) { seen[it.m.id] = st.m.id; st.links.push(it); } });
+      });
+      items.forEach(function (it) { if (it.state === "closed") it.cby = it.by || seen[it.m.id] || ""; });
+      L.by[pid] = { pid: pid, items: items, sets: sets, net: r2(r.N) };
     });
     return L;
   }
+  function lgSetLinks(m) { var st = lgGet().sm[m.id]; return st ? st.links : []; }
   function lgGet() { if (!LG || LG.st !== state) LG = lgBuild(); return LG; }
   function lgOpenN(pid) { var d = lgGet().by[pid]; return d ? d.items.filter(function (i) { return i.state !== "closed"; }).length : 0; }
   function lgChips(m) {
@@ -3816,7 +3966,7 @@ var M = (function () {
     ids.forEach(function (pid) {
       var it = L.mv[m.id + "|" + pid]; if (!it) return;
       var nm = personName(pid), lead = m.split.payer === "me" ? "Hai pagato tu · " : "Ha pagato " + nm + " · ";
-      if (it.state === "closed") { out.push('<span class="pill done">✓ ' + esc(lead) + (m.split.payer === "me" ? esc(nm) + " ha saldato" : "saldata") + "</span>"); return; }
+      if (it.state === "closed") { var cs0 = it.cby ? L.sm[it.cby] : null; out.push('<span class="pill done">✓ ' + esc(lead) + (m.split.payer === "me" ? esc(nm) + " ha saldato" : "saldata") + (cs0 ? " · saldo del " + esc(shortDate(cs0.m.date)) : "") + "</span>"); return; }
       anyOpen = true; if (it.c < 0) anyOwe = true;
       var part = it.state === "part" ? " di " + nf.format(Math.abs(it.c)) : "";
       if (it.c > 0) out.push('<span class="pill mine">' + esc(lead) + esc(nm) + " ti deve " + nf.format(it.open) + part + "</span>");
@@ -4688,6 +4838,10 @@ var M = (function () {
       '<div class="field"><label for="parSal">Cosa conta come stipendio da allocare (in questo spazio)</label><select id="parSal">' + optionsHTML([{ v: "stip", l: "Solo le entrate di tipo Stipendio" }, { v: "dep", l: "Stipendio + versamenti da altri spazi" }, { v: "all", l: "Tutte le entrate" }], salMode()) + "</select></div>" +
       '<div class="field"><label for="parTol">Accollo: ti propongo di chiudere un saldo se resta meno di (€)</label><input id="parTol" class="num" inputmode="decimal" value="' + esc(numStr(tolV())) + '"><p class="hint">Metti 0 se non vuoi mai ricevere la domanda.</p></div>' +
       '<div class="field"><label for="parCat">Categoria per gli importi accollati</label><select id="parCat">' + optionsHTML(cs.map(function (c) { return { v: c.id, l: c.name }; }), abbCat()) + "</select></div>" +
+      '<div class="field"><label for="parGlIn">Spese inserite da altre persone (spazi collegati)</label><select id="parGlIn">' + optionsHTML([{ v: "inbox", l: "Arrivano in «Da sistemare» e le approvo io" }, { v: "auto", l: "Entrano subito nei movimenti" }, { v: "off", l: "Non arrivano (le ignoro)" }], state.prefs.glIn || "inbox") + '</select><p class="hint">Vale per le nuove spese. I pagamenti/saldi entrano sempre nei movimenti. Se la spesa è pagata da te, nei movimenti dovrai scegliere il conto.</p></div>' +
+      '<div class="field"><label for="parOddAsk">Importo insolito: chiedi conferma quando salvi</label><select id="parOddAsk">' + optionsHTML([{ v: "1", l: "Sì, chiedi «Salva comunque»" }, { v: "0", l: "No, salva e basta" }], state.prefs.oddAsk === false ? "0" : "1") + "</select></div>" +
+      '<div class="field"><label for="parOddFix">Importo insolito: mostralo anche in «Da sistemare»</label><select id="parOddFix">' + optionsHTML([{ v: "1", l: "Sì" }, { v: "0", l: "No (l\'ho già controllato al salvataggio)" }], state.prefs.oddFix === false ? "0" : "1") + "</select></div>" +
+      '<div class="field"><label for="parStlOrd">Quando salda, quali spese chiudo per prime</label><select id="parStlOrd">' + optionsHTML([{ v: "old", l: "Le più vecchie (consigliato)" }, { v: "new", l: "Le più recenti" }, { v: "small", l: "Le più piccole (restano aperte le più grandi)" }], lgOrd()) + '</select><p class="hint">Vale per debiti e crediti. In ogni saldo puoi comunque scegliere a mano le spese da chiudere.</p></div>' +
       '<div class="field"><label for="parStale">Saldi fermi con le persone: dopo quanti giorni senza movimenti (0 = mai)</label><input id="parStale" class="num" inputmode="numeric" value="' + numPref("stale", 60) + '"></div>' +
       '<div class="field"><label for="parDue">Avvisami quanti giorni prima di una scadenza</label><input id="parDue" class="num" inputmode="numeric" value="' + dueDays(state) + '"></div>';
   }
@@ -4976,6 +5130,7 @@ var M = (function () {
       '<div class="field" id="sGrpF"><label for="sGrp">Gruppo (facoltativo)</label><select id="sGrp">' + optionsHTML(state.groups.map(function (g) { return { v: g.id, l: g.name }; }), c.gid, "Nessun gruppo") + "</select></div>" +
       '<div class="field"><label for="sDesc">Nota (facoltativa)</label><input id="sDesc" maxlength="80" value="' + esc(c.desc) + '"></div>' +
       (pre ? '<p class="hint" id="sPre">Questo saldo chiude le <b>' + pre.ids.length + " spese</b> che hai scelto. L'importo è già calcolato: se lo cambi, la differenza resta tra voi.</p>" : '<p class="hint" id="sHint"></p>') +
+      (ed && lgSetLinks(ed).length ? '<div class="lkbox"><b class="small">Spese chiuse da questo saldo</b>' + lgSetLinks(ed).map(function (it) { return '<div class="kv small"><span>' + esc(movTitle(it.m)) + " · " + esc(shortDate(it.m.date)) + '</span><b class="num">' + nf.format(Math.abs(it.c)) + "</b></div>"; }).join("") + "</div>" : "") +
       '<p class="hint">Un saldo non è una spesa né un\'entrata: sposta solo i soldi sul conto e riduce quello che vi dovete.</p><p class="err" id="sErr" role="alert"></p>' +
       '<button class="btn" type="submit">Salva</button>' + (ed ? '<button class="btn danger" type="button" id="sDel">Elimina</button>' : "") + "</form>";
     openSheet(ed ? "Modifica saldo" : "Registra un saldo", html, function () {
@@ -5002,7 +5157,7 @@ var M = (function () {
         var op = function (i) { return i.state !== "closed"; };
         var b = lgBuild(), x = lgBuild({ id: "~sim", type: "settle", pid: p0, dir: $("sDir").value, amount: r2(a), date: todayISO() });
         var n0 = (b.by[p0] ? b.by[p0].items : []).filter(op).length, n1 = (x.by[p0] ? x.by[p0].items : []).filter(op).length, cl = n0 - n1;
-        h.textContent = !n0 ? "" : cl > 0 ? "Con questo saldo si chiudono " + plural(cl, "spesa", "spese") + " (le più vecchie)" + (n1 ? " e ne restano aperte " + n1 + "." : ": è tutto saldato.") : "Nessuna spesa si chiude per intero: restano tutte aperte.";
+        h.textContent = !n0 ? "" : cl > 0 ? "Con questo saldo si chiudono " + plural(cl, "spesa", "spese") + (lgOrd() === "new" ? " (le più recenti)" : lgOrd() === "small" ? " (le più piccole)" : " (le più vecchie)") + (n1 ? " e ne restano aperte " + n1 + "." : ": è tutto saldato.") : "Nessuna spesa si chiude per intero: restano tutte aperte.";
       }
       ["sAmt", "sDir", "sPid", "sTgt"].forEach(function (id) { $(id).addEventListener("input", updHint); $(id).addEventListener("change", updHint); });
       if (!ed && !pre) applyTg();
@@ -5143,6 +5298,7 @@ var M = (function () {
       if (m.type !== "expense" || m.date < cut || !(m.catId in med) || ig["big:" + m.id]) return;
       if (m.amount >= med[m.catId] * 3 && m.amount - med[m.catId] >= 30) out.big.push({ m: m, med: med[m.catId] });
     });
+    if (state.prefs.oddFix === false) out.big = [];
     out.stale = [];
     var pt = M.personTotals(state, today);
     state.persons.forEach(function (q) {
@@ -5155,8 +5311,16 @@ var M = (function () {
     return out;
   }
   var TRI = '<svg class="tri" viewBox="0 0 24 24" aria-label="Da revisionare" role="img"><path d="M12 2.5 1.5 21h21z" fill="#f5c518" stroke="#c99a00" stroke-width="1" stroke-linejoin="round"/><path d="M12 9.5v5.5" stroke="#000" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="18.3" r="1.4" fill="#000"/></svg>';
-  function ibNeedsAcc(m) { return !!(m && m.split && m.split.payer === "me"); }
+  function ibNeedsAcc(m) { return !!(m && (m.type === "settle" || (m.split && m.split.payer === "me"))); }
+  function inboxSettleCard(e) {
+    var m = e.m, q = byId(state.persons, e.q), who = q ? q.name : "?", inn = m.dir === "in";
+    return '<div class="ibx"><div class="kv"><span><b>' + esc(inn ? who + " ti ha dato dei soldi" : "Hai dato dei soldi a " + who) + '</b><span class="small muted"> · ' + esc(shortDate(m.date)) + " · saldo registrato da " + esc(who) + '</span></span><b class="num">' + bm(m.amount) + "</b></div>" +
+      '<p class="small muted">Se confermi, diventa il tuo movimento di cassa e riduce il debito/credito. Se l\'hai già registrato tu, rifiuta o ignora.</p>' +
+      '<div class="field ibacc' + (m.accountId ? "" : " need") + '"><label>' + (inn ? "Su quale conto sono entrati i soldi?" : "Da quale conto sono usciti i soldi?") + '</label><select data-ibacc="' + esc(e.id) + '" aria-label="Conto">' + optionsHTML(state.accounts.filter(function (a) { return a.active || a.id === m.accountId; }).map(function (a) { return { v: a.id, l: a.name }; }), m.accountId, "Scegli il conto…") + "</select></div>" +
+      '<div class="btns"><button class="btn small" type="button" data-ibok="' + esc(e.id) + '">Conferma</button><button class="btn ghost small" type="button" data-ibno="' + esc(e.id) + '">Rifiuta</button><button class="btn ghost small" type="button" data-ibig="' + esc(e.id) + '">Ignora</button></div></div>';
+  }
   function inboxCard(e) {
+    if (e.settle) return inboxSettleCard(e);
     var m = e.m, q = byId(state.persons, e.q), who = q ? q.name : "?", tot = m.split ? m.split.total : m.amount;
     var subs = state.subcategories.filter(function (x) { return x.catId === m.catId && x.active; });
     var warnTxt = e.warn === "cat" ? who + " ha usato la categoria «" + e.cn + (e.sn ? " › " + e.sn : "") + "», che tu non hai. Scegli tu dove metterla." : e.warn === "sub" ? who + " ha usato «" + e.cn + " › " + e.sn + "»: la categoria c'è, la sottocategoria no. Scegli tu." : "";
@@ -5168,7 +5332,8 @@ var M = (function () {
       '<div class="btns"><button class="btn small" type="button" data-ibok="' + esc(e.id) + '">Accetta</button><button class="btn ghost small" type="button" data-ibno="' + esc(e.id) + '">Rifiuta</button><button class="btn ghost small" type="button" data-ibig="' + esc(e.id) + '">Ignora</button></div></div>';
   }
   function inboxHTML(pend) {
-    var h = "", rev = pend.filter(function (e) { return e.warn; }), okl = pend.filter(function (e) { return !e.warn; });
+    var h = "", sl = pend.filter(function (e) { return e.settle; }), rev = pend.filter(function (e) { return e.warn && !e.settle; }), okl = pend.filter(function (e) { return !e.warn && !e.settle; });
+    if (sl.length) h += '<div class="card"><h2>Saldi da confermare (' + sl.length + ')</h2><p class="small muted">Pagamenti registrati dall\'altra persona. Scegli il conto e conferma: così hai un solo movimento di cassa per ogni pagamento e i conti tornano.</p>' + sl.map(inboxSettleCard).join("") + "</div>";
     if (okl.length) h += '<div class="card"><h2>Da approvare (' + okl.length + ')</h2><p class="small muted">Spese divise inserite da altre persone con la stessa categoria che hai tu. Se le hai pagate tu, scegli da quale conto. <b>Accetta</b> e finiscono tra i tuoi movimenti (con il debito), <b>Rifiuta</b> e l\'altra persona vede che non l\'hai accettata.</p>' + okl.map(inboxCard).join("") + "</div>";
     if (rev.length) h += '<div class="card"><h2>' + TRI + " Da rivedere (" + rev.length + ')</h2><p class="small muted">Spese di altre persone con una categoria o sottocategoria che tu non hai. Scegli dove metterle e accetta, oppure rifiuta.</p>' + rev.map(inboxCard).join("") + "</div>";
     var back = (state.inbox || []).filter(function (e) { return e.st; }).length;
@@ -5626,8 +5791,8 @@ var M = (function () {
       if (d1.fixignall) { d1.fixignall.split("|").forEach(function (k) { state.fixIgnored[k] = true; }); save(); renderAll(); return; }
       if (d1.ibback) { state.inbox.forEach(function (e) { e.st = ""; }); save(); renderAll(); return; }
       if (!ent) return;
-      if (d1.ibok && ibNeedsAcc(ent.m) && !ent.m.accountId) { toast("Scegli prima il conto da cui hai pagato"); var sel = document.querySelector('[data-ibacc="' + ent.id + '"]'); if (sel) { sel.scrollIntoView({ block: "center" }); sel.focus(); } return; }
-      if (d1.ibok) { state.movements.push(ent.m); state.inbox = state.inbox.filter(function (e) { return e !== ent; }); save(); renderAll(); toast("Spesa accettata"); return; }
+      if (d1.ibok && ibNeedsAcc(ent.m) && !ent.m.accountId) { toast("Scegli prima il conto"); var sel = document.querySelector('[data-ibacc="' + ent.id + '"]'); if (sel) { sel.scrollIntoView({ block: "center" }); sel.focus(); } return; }
+      if (d1.ibok) { state.movements.push(ent.m); state.inbox = state.inbox.filter(function (e) { return e !== ent; }); save(); renderAll(); toast(ent.settle ? "Saldo confermato" : "Spesa accettata"); return; }
       if (d1.ibno) { ent.st = "rej"; save(); renderAll(); toast("Rifiutata: l'altra persona lo vedrà"); return; }
       if (d1.ibig) { ent.st = "ign"; save(); renderAll(); toast("Ignorata: la riprendi dal fondo di questa pagina"); return; }
     }
@@ -5684,6 +5849,7 @@ var M = (function () {
       return;
     }
     if (t.dataset && t.dataset.st) { stSet(t.dataset.st, t.value); return; }
+    if (t.id === "yrPlan" || (t.dataset && t.dataset.std)) { stdSave(); return; }
     var mk = monthKey(view), b = state.budgets[mk];
     if (t.id === "bPlanned" && b) { var v = parseAmount(t.value); if (v >= 0) { b.planned = v; save(); } renderAll(); return; }
     if (t.dataset && t.dataset.alloc && b) { var a = t.value.trim() ? parseAmount(t.value) : 0; b.alloc[t.dataset.alloc] = a >= 0 ? a : 0; save(); renderAll(); return; }
@@ -5691,12 +5857,8 @@ var M = (function () {
   function budgetAction(kind) {
     var mk = monthKey(view), b = state.budgets[mk];
     if (kind === "yr:new" || kind === "yr:over") { yearAction(kind.slice(3)); return; }
-    if (kind === "apply" && b) {
-      var rcv = receivedSalary(mk);
-      if (rcv > 0 && Math.abs(rcv - b.planned) >= 0.005) { b.planned = rcv; if (allocated(b) > 0) spreadResidual(b); }
-      b.applied = true; save(); renderAll(); toast("Allocato ai fondi"); return;
-    }
-    if (kind === "unapply" && b) { b.applied = false; save(); renderAll(); toast("Tornato a previsione"); return; }
+    if (kind === "apply" && b) { openApply(mk); return; }
+    if (kind === "unapply" && b) { b.applied = false; delete b.appliedOn; save(); renderAll(); toast("Tornato a previsione"); return; }
     if (kind === "create") {
       var v = parseAmount($("bNewPlan").value);
       if (!(v > 0)) { $("bErr").textContent = "Inserisci lo stipendio previsto, per esempio 1850."; return; }
@@ -5760,6 +5922,10 @@ var M = (function () {
     else if (t.id === "parBig") { try { localStorage.setItem("mie-finanze-big", t.value); } catch (e) {} applyLook(); }
     else if (t.id === "parName") { setMyName(String(t.value).trim().slice(0, 30)); t.value = myName(); }
     else if (t.id === "parSal") state.prefs.sal = t.value;
+    else if (t.id === "parGlIn") state.prefs.glIn = t.value;
+    else if (t.id === "parOddAsk") state.prefs.oddAsk = t.value === "1";
+    else if (t.id === "parOddFix") state.prefs.oddFix = t.value === "1";
+    else if (t.id === "parStlOrd") state.prefs.stlOrd = t.value;
     else if (t.id === "parStale") { v = Math.floor(+String(t.value).replace(",", ".")); state.prefs.stale = v >= 0 && v <= 3650 ? v : 60; t.value = state.prefs.stale; }
     else if (t.id === "parDue") { v = Math.floor(+String(t.value).replace(",", ".")); state.prefs.due = v >= 0 && v <= 365 ? v : 7; t.value = state.prefs.due; }
     else return;
@@ -6349,12 +6515,22 @@ var M = (function () {
         return;
       }
       if (q.skip && q.skip[k]) return;
+      if (b.type === "settle") {
+        /* se ho già registrato io lo stesso pagamento, abbino e basta */
+        var dup = state.movements.filter(function (x) { return !x.gl && !x.mt && x.type === "settle" && x.pid === q.id && x.dir === b.dir && Math.abs(x.amount - b.amount) < 0.005 && Math.abs(M.daysBetween(x.date, b.date)) <= 10; })[0];
+        if (dup) { dup.mt = k; q.skip = q.skip || {}; q.skip[k] = 1; ch = true; return; }
+      }
       var gg = b.split ? b.split.groupId : b.groupId, grp = gg ? byId(state.groups, gg) : null;
       var nm = { id: "gl_" + q.id + "_" + k, accountId: "", tagIds: grp && grp.tagId && byId(state.tags, grp.tagId) ? [grp.tagId] : [], gl: q.id, gi: k };
       Object.keys(b).forEach(function (x) { nm[x] = b[x]; });
       if (nm.type === "expense") {
         var rs = glResolve(it); nm.catId = rs.catId; nm.subId = rs.subId;
+        var gmode = state.prefs.glIn || "inbox";
+        if (gmode === "off") return;
+        if (gmode === "auto") { state.movements.push(nm); ch = true; return; }
         state.inbox.push({ id: nm.id, q: q.id, gi: k, st: "", warn: rs.warn, cn: it.c || "", sn: it.sc || "", m: nm });
+      } else if (nm.type === "settle") {
+        state.inbox.push({ id: nm.id, q: q.id, gi: k, st: "", warn: "", cn: "", sn: "", settle: true, m: nm });
       } else state.movements.push(nm);
       ch = true;
     });
@@ -6557,6 +6733,22 @@ var M = (function () {
 
   /* ============ Novità e guida (v39) ============ */
   var CHANGELOG = [
+    { v: 46, d: "3 dic 2026", t: "Saldi più chiari", items: [
+      "Le voci inserite da un'altra persona hanno un pallino con la S (spese e saldi).",
+      "I saldi hanno una loro icona (⇄ Saldo). Il filtro «Saldi con persone» in Movimenti li mostra tutti. Ogni saldo dice quante spese chiude e, aperto, le elenca; ogni spesa chiusa dice da quale saldo.",
+      "Nuovo settaggio: quali spese chiudere per prime (le più vecchie, le più recenti, le più piccole). Vale per debiti e crediti.",
+      "I saldi registrati dall'altra persona arrivano in «Da sistemare» come notifica: scegli il conto e confermi. Se avevi già registrato lo stesso pagamento, si abbinano da soli e non ne nasce un secondo.",
+      "Importi insoliti: due interruttori separati, uno per la conferma al salvataggio e uno per la voce in «Da sistemare»." ] },
+    { v: 45, d: "2 dic 2026", t: "Spese di altre persone: scegli tu", items: [
+      "Nuovo settaggio (Persone e condivisione › Parametri): le spese inserite da altri possono arrivare in «Da sistemare», entrare subito nei movimenti, oppure non arrivare.",
+      "Nei movimenti le voci inserite da un'altra persona hanno un'etichetta con il suo nome (↙ Claudia).",
+      "Nei saldi ora si vede chiaro: «entrata/uscita di cassa» se c'è un conto, «solo debito/credito» se non tocca nessun conto." ] },
+    { v: 44, d: "2 dic 2026", t: "Allocazione dei fondi più semplice", items: [
+      "In Budget scrivi una volta lo stipendio standard e come lo dividi tra i fondi: l'app lo mette in tutti i mesi che mancano, come previsione. Poi ritocchi solo i mesi speciali (tredicesima, bonus).",
+      "Le previsioni non muovono i fondi. I fondi si muovono solo quando premi «Alloca ai fondi», dopo lo stipendio vero.",
+      "Alloca ai fondi: scegli quanto allocare (di solito tutto il «Da allocare»), vedi la ripartizione e dividi la differenza in parti uguali o in proporzione solo sui fondi che spunti, oppure scrivi le cifre a mano.",
+      "L'allocazione conta dal giorno in cui la fai, non dal primo del mese: così il «Da allocare» non oscilla più.",
+      "Sotto «Da allocare» ora compaiono avvisi se ci sono movimenti senza conto o senza categoria, che sono la causa più comune di differenze." ] },
     { v: 43, d: "28 nov 2026", t: "Spese con le persone: aperte e chiuse", items: [
       "Nei Movimenti ogni spesa divisa ha ora una riga colorata che dice chi ha pagato e chi deve: verde = ti devono, arancione = devi tu, grigio = già saldata.",
       "Quando registri un saldo, le spese si chiudono da sole, dalle più vecchie: se vi pareggiate si chiude tutto, se è parziale restano aperte le più recenti.",
